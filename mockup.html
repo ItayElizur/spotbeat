@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeatSpot — UI Mockup Proposals</title>
+<style>
+:root {
+  --bg:#08080f;--card:#111120;--surface:#1a1a2e;--border:#2a2a45;
+  --text:#f0f0ff;--muted:#8888aa;
+  --ng:#00ff87;--np:#b44fff;--nb:#00d4ff;--nk:#ff2d9b;
+  --gold:#ffd700;--danger:#ff4466;
+  --grad:linear-gradient(135deg,#00ff87,#00d4ff);
+  --grad2:linear-gradient(135deg,#b44fff,#ff2d9b);
+  --glow-g:0 0 18px rgba(0,255,135,.35);
+  --glow-p:0 0 18px rgba(180,79,255,.35);
+  --glow-b:0 0 18px rgba(0,212,255,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+
+/* ── TABS ── */
+.tabs-nav{display:flex;gap:2px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;overflow-x:auto}
+.tab-btn{padding:12px 18px;border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--ng);border-bottom-color:var(--ng)}
+.tab-content{display:none;padding:20px}
+.tab-content.active{display:block}
+
+/* ── DEMO BAR ── */
+.demo-bar{background:var(--surface);border:1px dashed var(--border);border-radius:10px;padding:10px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.demo-btn{padding:6px 14px;border-radius:6px;border:1px solid var(--nb);background:rgba(0,212,255,.1);color:var(--nb);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.demo-btn:hover{background:rgba(0,212,255,.2)}
+.demo-btn.green{border-color:var(--ng);background:rgba(0,255,135,.1);color:var(--ng)}
+.demo-btn.green:hover{background:rgba(0,255,135,.2)}
+
+/* ── BROWSER FRAME ── */
+.desk-frame{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 8px 48px rgba(0,0,0,.7)}
+.frame-bar{background:#0a0a14;padding:8px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot-r{background:#ff5f57}.dot-y{background:#ffbd2e}.dot-g{background:#27c93f}
+.url-bar{flex:1;background:#111120;border-radius:5px;padding:3px 12px;font-size:11px;color:var(--muted);text-align:center}
+
+/* ── GAME HEADER BAR ── */
+.game-header{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(0,255,135,.15);background:rgba(8,8,15,.95)}
+.game-logo{font-size:16px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px}
+.room-badge{background:var(--surface);border:1px solid var(--border);padding:2px 10px;border-radius:20px;font-size:11px;font-weight:800;font-family:monospace;color:var(--gold);letter-spacing:2px}
+.hdr-space{flex:1}
+.hdr-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:7px;font-size:12px;cursor:pointer;transition:all .15s}
+.hdr-btn:hover{border-color:var(--ng);color:var(--text)}
+.hdr-btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+
+/* ── TURN BANNER ── */
+.turn-banner{padding:6px 16px;font-size:12px;font-weight:700;color:var(--ng);background:linear-gradient(90deg,rgba(0,255,135,.1),transparent);border-bottom:1px solid rgba(0,255,135,.2)}
+
+/* ── GAME BOARD 3-COL ── */
+.game-board{display:grid;grid-template-columns:156px 1fr 180px;gap:14px;padding:14px;align-items:start}
+
+/* ── SIDEBAR ── */
+.sidebar{display:flex;flex-direction:column;gap:8px}
+.sidebar-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.opp-card{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:9px}
+.opp-card.active{border-color:var(--nb);box-shadow:var(--glow-b)}
+.opp-name{font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.opp-tokens{font-size:10px;color:var(--gold)}
+.opp-pips{display:flex;flex-wrap:wrap;gap:3px}
+.pip{width:15px;height:15px;border-radius:3px;background:var(--surface);border:1px solid var(--border)}
+.pip.on{background:var(--ng);border-color:var(--ng)}
+
+/* ── CENTER ── */
+.center-col{display:flex;flex-direction:column;gap:12px}
+
+/* ── AUDIO ── */
+.audio-section{display:flex;flex-direction:column;align-items:center;gap:10px}
+.art-wrap{position:relative;width:152px;height:152px;border-radius:12px;overflow:hidden;border:2px solid var(--np);box-shadow:var(--glow-p);flex-shrink:0}
+.art-bg{width:100%;height:100%;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:52px}
+.eq-bars{position:absolute;bottom:0;left:0;right:0;height:40px;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:0 18px 4px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.eq-bar{flex:1;border-radius:2px 2px 0 0;background:var(--ng);box-shadow:0 0 6px var(--ng)}
+.eq-bar:nth-child(1){animation:eq1 .37s ease-in-out infinite alternate;animation-play-state:paused}
+.eq-bar:nth-child(2){animation:eq2 .53s ease-in-out infinite alternate;animation-play-state:paused}
+.eq-bar:nth-child(3){animation:eq3 .44s ease-in-out infinite alternate;animation-play-state:paused}
+.eq-bar:nth-child(4){animation:eq4 .61s ease-in-out infinite alternate;animation-play-state:paused}
+.eq-bar:nth-child(5){animation:eq5 .39s ease-in-out infinite alternate;animation-play-state:paused}
+.eq-bars.playing .eq-bar{animation-play-state:running}
+@keyframes eq1{from{height:4px}to{height:32px}}
+@keyframes eq2{from{height:14px}to{height:20px}}
+@keyframes eq3{from{height:6px}to{height:36px}}
+@keyframes eq4{from{height:20px}to{height:10px}}
+@keyframes eq5{from{height:8px}to{height:26px}}
+
+.audio-controls{display:flex;align-items:center;gap:10px}
+.ctrl-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ctrl-btn:hover{border-color:var(--ng);box-shadow:var(--glow-g)}
+.ctrl-btn.primary{width:50px;height:50px;font-size:20px;border-color:var(--ng);background:rgba(0,255,135,.1);color:var(--ng);box-shadow:var(--glow-g)}
+
+/* ── TIMERS ── */
+.timer-section{width:100%;max-width:420px;display:flex;flex-direction:column;gap:6px}
+.timer-row{display:flex;align-items:center;gap:8px}
+.timer-lbl{font-size:11px;color:var(--muted);min-width:88px}
+.timer-track{flex:1;height:6px;background:var(--surface);border-radius:3px;overflow:hidden}
+.timer-fill{height:100%;border-radius:3px;transition:width 1s linear,background .3s}
+.timer-fill.audio{background:var(--ng)}
+.timer-fill.guess{background:var(--nb)}
+.timer-fill.flash{background:var(--danger);animation:flash .5s infinite}
+.timer-val{font-size:12px;font-weight:700;min-width:34px;text-align:right}
+.timer-val.red{color:var(--danger);animation:flash .5s infinite}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes dropPulse{0%,100%{box-shadow:0 0 8px rgba(180,79,255,.2)}50%{box-shadow:0 0 22px rgba(180,79,255,.55)}}
+
+/* ── GUESS PANEL ── */
+.guess-panel{display:flex;flex-direction:column;gap:8px;width:100%}
+.guess-inputs{display:flex;gap:8px}
+.guess-field{flex:1;display:flex;flex-direction:column;gap:4px}
+.field-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.guess-input{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:14px;outline:none;transition:border-color .15s;width:100%}
+.guess-input:focus{border-color:var(--np);box-shadow:var(--glow-p)}
+.guess-actions{display:flex;gap:8px;align-items:center}
+.btn-submit{padding:10px 22px;border:none;background:var(--nb);color:#000;font-weight:800;font-size:14px;border-radius:8px;cursor:pointer;box-shadow:var(--glow-b);transition:filter .15s}
+.btn-submit:hover{filter:brightness(1.15)}
+.btn-give-up{padding:10px 14px;border:2px solid var(--danger);background:transparent;color:var(--danger);font-weight:700;font-size:13px;border-radius:8px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-give-up:hover{background:rgba(255,68,102,.1)}
+.btn-give-up.confirming{animation:flash .7s infinite;font-size:12px}
+
+/* ── AUTOCOMPLETE ── */
+.ac-wrap{position:relative}
+.ac-dropdown{position:absolute;top:100%;left:0;right:0;background:#16162a;border:1px solid var(--np);border-top:none;border-radius:0 0 8px 8px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ac-item{padding:8px 12px;font-size:13px;cursor:pointer;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--border)}
+.ac-item:last-child{border-bottom:none}
+.ac-item:hover{background:rgba(180,79,255,.1)}
+.ac-item strong{color:var(--text)}
+.ac-item span{color:var(--muted)}
+
+/* ── TIMELINE TOGGLE ── */
+.tl-toggle-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tl-opt{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.tl-opt.active{border-color:var(--np);color:var(--np);background:rgba(180,79,255,.1);box-shadow:var(--glow-p)}
+
+/* ── PLACE PROMPT ── */
+.place-prompt{display:flex;align-items:center;gap:10px;padding:8px 0 4px}
+.hidden-chip{width:56px;height:56px;border-radius:9px;background:linear-gradient(135deg,#1a003d,#003d1a);border:2px dashed var(--np);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;animation:dropPulse 1.5s ease-in-out infinite;box-shadow:var(--glow-p)}
+
+/* ══════════════════════════════════
+   TIMELINE OPTION A — VINYL SHELF
+══════════════════════════════════ */
+.timeline-a{display:flex;overflow-x:auto;padding:14px 32px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,transparent,black 32px,black calc(100% - 32px),transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 32px,black calc(100% - 32px),transparent)}
+.tl-inner{display:flex;align-items:center;margin-inline:auto;flex-shrink:0}
+.tl-card-a{flex-shrink:0;width:90px;background:var(--bg);border:1px solid var(--border);border-top:3px solid transparent;border-image:var(--grad) 1;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.tl-card-a:hover{transform:translateY(-6px);box-shadow:var(--glow-p)}
+.card-art-a{width:100%;height:90px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:30px}
+.card-year-a{font-size:15px;font-weight:900;text-align:center;padding:5px 4px 2px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card-name-a{font-size:9px;color:var(--muted);text-align:center;padding:0 4px 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.drop-a{flex-shrink:0;width:50px;height:120px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.dz-inner{width:34px;height:96px;border:2px dashed var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--border);font-weight:300;transition:all .2s}
+.drop-a:hover .dz-inner,.drop-a.sel .dz-inner{border-color:var(--np);color:var(--np);background:rgba(180,79,255,.07);box-shadow:0 0 16px rgba(180,79,255,.3)}
+.drop-a.sel .dz-inner{animation:dropPulse 1.2s ease-in-out infinite}
+.dz-confirm{display:none;position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--np);color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:4px;cursor:pointer;z-index:5}
+.drop-a.sel .dz-confirm{display:block}
+
+/* ══════════════════════════════════
+   TIMELINE OPTION B — FILM STRIP
+══════════════════════════════════ */
+.film-wrapper{display:flex;overflow-x:auto;border-radius:6px}
+.film-strip{display:inline-flex;flex-direction:column;margin-inline:auto;flex-shrink:0}
+.film-edge{height:16px;background:#050510;display:flex;align-items:center;padding:0 6px;gap:0}
+.sprocket{width:10px;height:10px;border-radius:2px;background:var(--bg);border:1px solid #1a1a30;flex-shrink:0;margin-right:14px}
+.film-row{display:flex;background:#090918;border-top:1px solid #1a1a30;border-bottom:1px solid #1a1a30}
+.film-card{width:92px;display:flex;flex-direction:column;align-items:center;border-right:1px solid #1a1a30;padding:4px}
+.film-art{width:80px;height:80px;background:linear-gradient(135deg,#1a003d,#003d1a);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.film-num{font-size:9px;color:#333;font-family:monospace;margin-top:2px}
+.film-year{font-size:13px;font-weight:900;color:var(--ng);margin-top:1px}
+.film-name{font-size:8px;color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:84px;padding-bottom:4px}
+.film-drop{width:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;cursor:pointer;border-right:1px solid #1a1a30;transition:all .15s}
+.film-drop:hover{background:rgba(255,45,155,.06)}
+.film-arrow{color:var(--border);font-size:16px;transition:color .15s}
+.film-drop-lbl{font-size:7px;color:var(--border);letter-spacing:1px;margin-top:2px;transition:color .15s}
+.film-drop:hover .film-arrow,.film-drop:hover .film-drop-lbl{color:var(--nk)}
+
+/* ══════════════════════════════════
+   TIMELINE OPTION C — WIRE
+══════════════════════════════════ */
+.wire-outer{display:flex;overflow-x:auto;padding:20px 24px 16px;position:relative}
+.wire-line{position:absolute;top:42px;left:0;right:0;height:3px;background:var(--ng);box-shadow:0 0 14px rgba(0,255,135,.5);border-radius:2px}
+.wire-row{display:inline-flex;gap:12px;align-items:flex-start;padding-top:0;position:relative;margin-inline:auto;flex-shrink:0}
+.wire-card-wrap{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.wire-year-tag{background:var(--gold);color:#000;font-size:10px;font-weight:900;padding:2px 8px;border-radius:4px;margin-bottom:-1px;z-index:1;position:relative}
+.wire-connector{width:2px;height:14px;background:var(--border)}
+.wire-body{width:72px;background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s}
+.wire-card-wrap:hover .wire-body{transform:translateY(3px);box-shadow:var(--glow-p)}
+.wire-art{width:100%;height:72px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:22px}
+.wire-name{font-size:8px;color:var(--muted);text-align:center;padding:3px 3px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wire-drop{display:flex;flex-direction:column;align-items:center;cursor:pointer;padding-top:8px}
+.wire-clip{width:22px;height:22px;border:2px dashed var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--border);position:relative;z-index:1;transition:all .15s}
+.wire-drop:hover .wire-clip{border-color:var(--np);color:var(--np);box-shadow:var(--glow-p)}
+.wire-drop-line{width:2px;height:30px;background:var(--border)}
+
+/* ── RIGHT PANEL ── */
+.right-panel{display:flex;flex-direction:column;gap:10px}
+.panel-card{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px}
+.panel-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.my-pips{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+.my-pip{width:22px;height:22px;border-radius:4px}
+.my-pip.on{background:var(--ng)}
+.my-pip.off{background:var(--surface);border:1px solid var(--border)}
+.prog-track{height:5px;background:var(--surface);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--grad);border-radius:3px}
+.token-row{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--gold)}
+.order-row{font-size:12px;padding:2px 0}
+.order-row.me{color:var(--ng);font-weight:700}
+.order-row.next{color:var(--muted)}
+
+/* ════════════════════════════════
+   RESULT MODAL
+════════════════════════════════ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(5px);z-index:500;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.result-modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;max-width:390px;width:92%;box-shadow:0 0 80px rgba(0,0,0,.9),var(--glow-g);text-align:center;position:relative}
+.rm-card-img{width:120px;height:120px;border-radius:12px;margin:0 auto 16px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;border:3px solid var(--ng);box-shadow:var(--glow-g)}
+.rm-year-badge{position:absolute;bottom:-10px;right:-10px;background:var(--gold);color:#000;font-weight:900;font-size:12px;padding:3px 9px;border-radius:6px}
+.rm-header{font-size:20px;font-weight:900;margin-bottom:4px}
+.rm-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.rm-rows{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;text-align:left}
+.rm-row{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:8px;padding:9px 12px;border-left:3px solid transparent}
+.rm-row.ok{border-left-color:var(--ng)}
+.rm-row.meh{border-left-color:var(--gold)}
+.rm-row.bad{border-left-color:var(--danger)}
+.rm-icon{font-size:16px;flex-shrink:0;width:22px;text-align:center}
+.rm-field{font-size:13px;font-weight:600;flex:1}
+.rm-value{font-size:11px;color:var(--muted)}
+.rm-tokens{font-size:14px;color:var(--gold);font-weight:700;margin-bottom:16px}
+.btn-gotit{padding:12px 32px;background:var(--grad);border:none;border-radius:30px;color:#000;font-weight:800;font-size:15px;cursor:pointer;box-shadow:var(--glow-g)}
+.rm-autoclose{height:3px;background:var(--ng);border-radius:2px;margin-top:12px;transform-origin:left;animation:shrinkBar 3s linear forwards}
+@keyframes shrinkBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.rm-variant-btns{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.rv-btn{padding:5px 12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:11px;cursor:pointer;transition:all .15s}
+.rv-btn.active{border-color:var(--np);color:var(--np);background:rgba(180,79,255,.1)}
+
+/* ════════════════════════════════
+   TURN TRANSITION OVERLAY
+════════════════════════════════ */
+.trans-host{position:relative;overflow:hidden}
+.turn-overlay{background:var(--card);border-top:2px solid var(--ng);border-radius:14px 14px 0 0;padding:18px 22px;box-shadow:0 -8px 40px rgba(0,0,0,.7);transform:translateY(100%);transition:transform .45s cubic-bezier(.25,.46,.45,.94)}
+.turn-overlay.show{transform:translateY(0)}
+.to-skip{display:flex;justify-content:flex-end;margin-bottom:8px}
+.skip-btn{padding:6px 14px;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:7px;font-size:12px;cursor:pointer;transition:all .15s}
+.skip-btn:hover{border-color:var(--nb);color:var(--nb)}
+.to-result{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.to-thumb{width:54px;height:54px;border-radius:9px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--ng);box-shadow:var(--glow-g);flex-shrink:0}
+.to-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.to-badge{padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700}
+.to-badge.ok{background:rgba(0,255,135,.15);color:var(--ng);border:1px solid rgba(0,255,135,.3)}
+.to-badge.bad{background:rgba(255,68,102,.15);color:var(--danger);border:1px solid rgba(255,68,102,.3)}
+.to-next{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.to-next-name{font-size:18px;font-weight:800;color:var(--nb)}
+.to-next-lbl{font-size:12px;color:var(--muted);margin-bottom:2px}
+.ring-wrap{position:relative;width:52px;height:52px;flex-shrink:0}
+
+/* ── PHONE FRAME ── */
+.phone-wrap{display:flex;flex-direction:column;align-items:center}
+.phone-lbl{font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.phone{width:340px;background:var(--card);border:2px solid var(--border);border-radius:38px;overflow:hidden;box-shadow:0 12px 56px rgba(0,0,0,.8),0 0 0 6px #0d0d1a}
+.phone-notch{background:#0a0a14;height:36px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border)}
+.phone-notch-bar{width:80px;height:6px;background:#1a1a2e;border-radius:3px}
+.phone-body{display:flex;flex-direction:column}
+.ph-header{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(0,255,135,.15);background:rgba(8,8,15,.95)}
+.ph-logo{font-size:14px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ph-space{flex:1}
+.ph-btn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;padding:2px 4px}
+.ph-turn-banner{font-size:11px;font-weight:700;color:var(--ng);padding:4px 12px;background:linear-gradient(90deg,rgba(0,255,135,.1),transparent);border-bottom:1px solid rgba(0,255,135,.15)}
+.ph-center{padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ph-art-wrap{position:relative;width:120px;height:120px;border-radius:12px;overflow:hidden;border:2px solid var(--np);box-shadow:var(--glow-p);flex-shrink:0}
+.ph-art-bg{width:100%;height:100%;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:44px}
+.ph-eq{position:absolute;bottom:0;left:0;right:0;height:30px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 14px 3px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.ph-bar{flex:1;border-radius:1px 1px 0 0;background:var(--ng);box-shadow:0 0 4px var(--ng)}
+.ph-bar:nth-child(1){animation:eq1 .37s ease-in-out infinite alternate;animation-play-state:paused}
+.ph-bar:nth-child(2){animation:eq2 .53s ease-in-out infinite alternate;animation-play-state:paused}
+.ph-bar:nth-child(3){animation:eq3 .44s ease-in-out infinite alternate;animation-play-state:paused}
+.ph-bar:nth-child(4){animation:eq4 .61s ease-in-out infinite alternate;animation-play-state:paused}
+.ph-bar:nth-child(5){animation:eq5 .39s ease-in-out infinite alternate;animation-play-state:paused}
+.ph-eq.playing .ph-bar{animation-play-state:running}
+.ph-ctrls{display:flex;gap:10px;align-items:center}
+.ph-ctrl{width:36px;height:36px;border-radius:50%;border:2px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ph-ctrl.primary{border-color:var(--ng);color:var(--ng);background:rgba(0,255,135,.1)}
+.ph-timers{width:100%;display:flex;flex-direction:column;gap:4px}
+.ph-trow{display:flex;align-items:center;gap:6px;font-size:10px}
+.ph-tlbl{color:var(--muted);min-width:68px}
+.ph-ttrack{flex:1;height:5px;background:var(--surface);border-radius:3px;overflow:hidden}
+.ph-tfill{height:100%;border-radius:3px}
+.ph-tfill.a{background:var(--ng);width:77%}
+.ph-tfill.g{background:var(--nb);width:78%}
+.ph-tval{font-size:11px;font-weight:700;min-width:28px;text-align:right}
+.ph-inputs{width:100%;display:flex;flex-direction:column;gap:6px}
+.ph-input{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text);font-size:13px;width:100%;outline:none}
+.ph-btns{display:flex;gap:6px}
+.ph-submit{flex:1;padding:10px;border:none;background:var(--nb);color:#000;font-weight:800;font-size:13px;border-radius:8px;cursor:pointer}
+.ph-giveup{padding:10px 12px;border:2px solid var(--danger);background:transparent;color:var(--danger);font-weight:700;font-size:12px;border-radius:8px;cursor:pointer}
+.ph-tl{width:100%;overflow-x:auto;padding:10px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:0;background:var(--bg)}
+.ph-card{flex-shrink:0;width:72px;background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.ph-card-art{width:100%;height:72px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:22px}
+.ph-card-year{font-size:11px;font-weight:900;text-align:center;padding:3px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ph-card-name{font-size:8px;color:var(--muted);text-align:center;padding:0 3px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-drop{flex-shrink:0;width:38px;height:88px;display:flex;align-items:center;justify-content:center}
+.ph-dz{width:26px;height:72px;border:2px dashed var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--border)}
+
+/* ── MID-GAME ── */
+.midgame-toggle{display:flex;gap:8px;margin-bottom:16px}
+.mg-btn{padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:13px;cursor:pointer;transition:all .15s}
+.mg-btn.active{border-color:var(--nb);color:var(--nb);background:rgba(0,212,255,.1)}
+.mg-state{display:none}
+.mg-state.show{display:block}
+.spectator-bar{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25);border-radius:10px;padding:16px;text-align:center;margin-bottom:14px}
+.spec-title{font-size:17px;font-weight:800;color:var(--nb);margin-bottom:4px}
+.spec-sub{font-size:13px;color:var(--muted)}
+.spec-pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--nb);margin-right:6px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.joining-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);padding:5px 14px;border-radius:20px;font-size:12px;color:var(--gold);font-weight:700;margin-bottom:10px}
+
+/* ── INLINE RESULT DEMO ── */
+.result-demo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:700px){.result-demo-grid{grid-template-columns:1fr}}
+.result-card-inline{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center}
+
+/* ── UTIL ── */
+.hidden{display:none!important}
+.fade-bg{opacity:.35;pointer-events:none}
+.section-h{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.note-box{background:rgba(0,255,135,.05);border:1px solid rgba(0,255,135,.15);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--muted);margin-bottom:12px}
+
+/* ── LOCK IN BUTTON ── */
+.btn-lockin{padding:12px 28px;border:none;background:var(--grad);color:#000;font-weight:800;font-size:15px;border-radius:10px;cursor:pointer;box-shadow:var(--glow-g);transition:filter .15s;letter-spacing:.3px}
+.btn-lockin:hover{filter:brightness(1.1)}
+.btn-lockin:disabled{opacity:.4;cursor:not-allowed;filter:none}
+
+/* ── STEAL WINDOW ── */
+.steal-window{background:rgba(180,79,255,.08);border:1px solid rgba(180,79,255,.35);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:14px}
+.steal-countdown{font-size:32px;font-weight:900;color:var(--np);min-width:44px;text-align:center;font-family:monospace;text-shadow:0 0 10px rgba(180,79,255,.6)}
+.steal-msg-title{font-size:13px;font-weight:700;color:var(--np);margin-bottom:2px}
+.steal-msg-sub{font-size:11px;color:var(--muted)}
+
+/* ── RIVAL TOKEN PLACEMENT ── */
+.rival-tl-header{font-size:11px;font-weight:700;color:var(--gold);padding:6px 0 4px;display:flex;align-items:center;gap:6px}
+.token-drop-a{flex-shrink:0;width:50px;height:120px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.tdz-inner{width:34px;height:72px;border:2px dashed rgba(255,215,0,.4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .2s}
+.token-drop-a:hover .tdz-inner{border-color:var(--gold);background:rgba(255,215,0,.08);box-shadow:0 0 14px rgba(255,215,0,.3)}
+.token-drop-a.placed .tdz-inner{border-color:var(--gold);background:rgba(255,215,0,.18);box-shadow:0 0 14px rgba(255,215,0,.3);font-size:22px}
+.token-drop-a.disabled-slot{opacity:.35;cursor:not-allowed;pointer-events:none}
+
+/* ── FULL SONG BTN ── */
+.btn-full-song{padding:8px 18px;border:1px solid var(--nb);background:rgba(0,212,255,.08);color:var(--nb);font-weight:700;font-size:12px;border-radius:8px;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.btn-full-song:hover{background:rgba(0,212,255,.18)}
+
+/* ── RESULT SECTION LABELS ── */
+.res-section-lbl{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;grid-column:1/-1;border-bottom:1px solid var(--border);padding-bottom:6px}
+
+/* ── SKIP HINT ── */
+.skip-hint{font-size:10px;color:var(--muted);text-align:right;margin-bottom:4px;font-style:italic}
+</style>
+</head>
+<body>
+
+<!-- ══ TAB NAV ══ -->
+<div class="tabs-nav">
+  <button class="tab-btn active" onclick="switchTab('desktop')">🖥 Game (Desktop)</button>
+  <button class="tab-btn" onclick="switchTab('mobile')">📱 Game (Mobile)</button>
+  <button class="tab-btn" onclick="switchTab('result')">🏆 Active Player Dialog</button>
+  <button class="tab-btn" onclick="switchTab('transition')">👥 Rival Dialog</button>
+  <button class="tab-btn" onclick="switchTab('midgame')">🚪 Mid-Game Join</button>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 1 — GAME DESKTOP
+════════════════════════════════════════ -->
+<div id="tab-desktop" class="tab-content active">
+  <div class="demo-bar">
+    🎮 Demo Controls:
+    <button class="demo-btn green" onclick="togglePlayPause()">▶ Play / ⏸ Pause</button>
+    <button class="demo-btn" onclick="restartAudio()">↺ Restart Audio</button>
+    <button class="demo-btn" onclick="simulateLockIn()">🔒 Simulate Lock In</button>
+    <button class="demo-btn" onclick="showRivalView()">👥 Rival Token View</button>
+    <button class="demo-btn" onclick="openResultModal('all-correct')">🏆 Show Result Dialog</button>
+    <button class="demo-btn" onclick="showTransition()">⏭ Show Turn Transition</button>
+    <span style="margin-left:auto;color:var(--ng);font-size:11px">Try: timeline A/B/C toggle • click drop zones • lock in flow</span>
+  </div>
+
+  <div class="desk-frame">
+    <div class="frame-bar">
+      <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      <div class="url-bar">localhost:5173/room/BEAT/game</div>
+    </div>
+
+    <!-- Header bar -->
+    <div class="game-header">
+      <span class="game-logo">🎵 BeatSpot</span>
+      <span class="room-badge">BEAT</span>
+      <div class="hdr-space"></div>
+      <button class="hdr-btn">← Room</button>
+      <button class="hdr-btn danger">✕ Exit</button>
+    </div>
+
+    <div class="turn-banner">🎵 YOUR TURN — Listen carefully and guess the song!</div>
+
+    <!-- 3-column layout -->
+    <div class="game-board">
+
+      <!-- LEFT: Opponents -->
+      <div class="sidebar">
+        <div class="sidebar-label">Opponents</div>
+        <div class="opp-card">
+          <div class="opp-name">Alex <span class="opp-tokens">🪙×3</span></div>
+          <div class="opp-pips">
+            <div class="pip on"></div><div class="pip on"></div><div class="pip on"></div>
+          </div>
+        </div>
+        <div class="opp-card active">
+          <div class="opp-name" style="color:var(--nb)">Jordan <span class="opp-tokens">🪙×1</span></div>
+          <div class="opp-pips">
+            <div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div>
+          </div>
+        </div>
+        <div class="opp-card">
+          <div class="opp-name">Sam <span class="opp-tokens">🪙×5</span></div>
+          <div class="opp-pips">
+            <div class="pip on"></div><div class="pip on"></div>
+          </div>
+        </div>
+        <div style="background:rgba(180,79,255,.06);border:1px solid rgba(180,79,255,.2);border-radius:8px;padding:8px;font-size:11px;color:var(--muted);margin-top:4px">
+          💡 They can spend tokens to try to steal your card this turn!
+        </div>
+      </div>
+
+      <!-- CENTER -->
+      <div class="center-col">
+
+        <!-- Audio + EQ -->
+        <div class="audio-section">
+          <div class="art-wrap">
+            <div class="art-bg">🎵</div>
+            <div class="eq-bars" id="desktop-eq">
+              <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+              <div class="eq-bar"></div><div class="eq-bar"></div>
+            </div>
+          </div>
+
+          <div class="audio-controls">
+            <button class="ctrl-btn" onclick="restartAudio()" title="Restart clip">↺</button>
+            <button class="ctrl-btn primary" id="play-btn" onclick="togglePlayPause()">▶</button>
+            <div style="font-size:11px;color:var(--muted)">
+              <div style="font-weight:700;color:var(--text)">Hidden Track</div>
+              <div>30 sec clip</div>
+            </div>
+          </div>
+
+          <div class="timer-section">
+            <div class="timer-row">
+              <div class="timer-lbl">🎵 Audio clip</div>
+              <div class="timer-track"><div class="timer-fill audio" id="audio-fill" style="width:77%"></div></div>
+              <div class="timer-val" id="audio-val">0:23</div>
+            </div>
+            <div class="timer-row">
+              <div class="timer-lbl">⏰ Guess time</div>
+              <div class="timer-track"><div class="timer-fill guess" id="guess-fill" style="width:78%"></div></div>
+              <div class="timer-val" id="guess-val">0:47</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guess panel -->
+        <div class="guess-panel">
+          <div class="guess-inputs">
+            <div class="guess-field">
+              <div class="field-lbl">Song Name</div>
+              <div class="ac-wrap">
+                <input class="guess-input" type="text" placeholder="Type song name…" value="Hotel Cal">
+                <div class="ac-dropdown">
+                  <div class="ac-item"><span>🎵</span><strong>Hotel California</strong></div>
+                  <div class="ac-item"><span>🎵</span><span>Hotel Room Service</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="guess-field">
+              <div class="field-lbl">Artist</div>
+              <input class="guess-input" type="text" placeholder="Type artist…">
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:2px 0 0">Song &amp; artist optional — select a timeline slot below, then click <strong style="color:var(--ng)">Lock In ↓</strong></div>
+        </div>
+
+        <!-- Timeline toggle + place prompt -->
+        <div>
+          <div class="tl-toggle-row" style="margin-bottom:10px;justify-content:center">
+            <span style="font-size:11px;color:var(--muted)">Timeline style:</span>
+            <button class="tl-opt active" onclick="switchTL('a',this)">A · Vinyl Shelf ⭐</button>
+            <button class="tl-opt" onclick="switchTL('b',this)">B · Film Strip</button>
+            <button class="tl-opt" onclick="switchTL('c',this)">C · Wire</button>
+          </div>
+
+          <div class="place-prompt" style="justify-content:center">
+            <div class="hidden-chip">❓</div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--np)">Place this card on your timeline</div>
+              <div style="font-size:11px;color:var(--muted)">Click a slot below · then Lock In ↓</div>
+            </div>
+          </div>
+
+          <!-- Option A -->
+          <div id="tl-a" class="timeline-a">
+            <div class="tl-inner">
+              <div class="drop-a" onclick="selectDrop(this)"><div class="dz-inner">＋</div><div class="dz-confirm">✔ Place here</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🎸</div><div class="card-year-a">1975</div><div class="card-name-a">Bohemian Rhapsody</div></div>
+              <div class="drop-a" onclick="selectDrop(this)"><div class="dz-inner">＋</div><div class="dz-confirm">✔ Place here</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🎹</div><div class="card-year-a">1985</div><div class="card-name-a">Take On Me</div></div>
+              <div class="drop-a" onclick="selectDrop(this)"><div class="dz-inner">＋</div><div class="dz-confirm">✔ Place here</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🎤</div><div class="card-year-a">1991</div><div class="card-name-a">Smells Like Teen Spirit</div></div>
+              <div class="drop-a" onclick="selectDrop(this)"><div class="dz-inner">＋</div><div class="dz-confirm">✔ Place here</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🎧</div><div class="card-year-a">2002</div><div class="card-name-a">Lose Yourself</div></div>
+              <div class="drop-a" onclick="selectDrop(this)"><div class="dz-inner">＋</div><div class="dz-confirm">✔ Place here</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🌟</div><div class="card-year-a">2019</div><div class="card-name-a">Blinding Lights</div></div>
+              <div class="drop-a" onclick="selectDrop(this)"><div class="dz-inner">＋</div><div class="dz-confirm">✔ Place here</div></div>
+            </div>
+          </div>
+
+          <!-- Option B -->
+          <div id="tl-b" class="hidden">
+            <div class="film-wrapper">
+              <div class="film-strip" style="width:max-content">
+                <div class="film-edge">
+                  <div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div>
+                </div>
+                <div class="film-row">
+                  <div class="film-drop"><div class="film-arrow">▼</div><div class="film-drop-lbl">INSERT</div></div>
+                  <div class="film-card"><div class="film-art">🎸</div><div class="film-num">◼ 001</div><div class="film-year">1975</div><div class="film-name">Bohemian Rhapsody</div></div>
+                  <div class="film-drop"><div class="film-arrow">▼</div><div class="film-drop-lbl">INSERT</div></div>
+                  <div class="film-card"><div class="film-art">🎹</div><div class="film-num">◼ 002</div><div class="film-year">1985</div><div class="film-name">Take On Me</div></div>
+                  <div class="film-drop"><div class="film-arrow">▼</div><div class="film-drop-lbl">INSERT</div></div>
+                  <div class="film-card"><div class="film-art">🎤</div><div class="film-num">◼ 003</div><div class="film-year">1991</div><div class="film-name">Smells Like Teen Spirit</div></div>
+                  <div class="film-drop"><div class="film-arrow">▼</div><div class="film-drop-lbl">INSERT</div></div>
+                  <div class="film-card"><div class="film-art">🎧</div><div class="film-num">◼ 004</div><div class="film-year">2002</div><div class="film-name">Lose Yourself</div></div>
+                  <div class="film-drop"><div class="film-arrow">▼</div><div class="film-drop-lbl">INSERT</div></div>
+                  <div class="film-card"><div class="film-art">🌟</div><div class="film-num">◼ 005</div><div class="film-year">2019</div><div class="film-name">Blinding Lights</div></div>
+                  <div class="film-drop"><div class="film-arrow">▼</div><div class="film-drop-lbl">INSERT</div></div>
+                </div>
+                <div class="film-edge">
+                  <div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div><div class="sprocket"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Option C -->
+          <div id="tl-c" class="hidden">
+            <div class="wire-outer">
+              <div class="wire-line"></div>
+              <div class="wire-row">
+                <div class="wire-drop" style="padding-top:10px"><div class="wire-clip">＋</div><div class="wire-drop-line"></div><div style="font-size:8px;color:var(--border);margin-top:2px">drop</div></div>
+                <div class="wire-card-wrap"><div class="wire-year-tag">1975</div><div class="wire-connector"></div><div class="wire-body"><div class="wire-art">🎸</div><div class="wire-name">Bohemian Rhapsody</div></div></div>
+                <div class="wire-drop" style="padding-top:10px"><div class="wire-clip">＋</div><div class="wire-drop-line"></div><div style="font-size:8px;color:var(--border);margin-top:2px">drop</div></div>
+                <div class="wire-card-wrap"><div class="wire-year-tag">1985</div><div class="wire-connector"></div><div class="wire-body"><div class="wire-art">🎹</div><div class="wire-name">Take On Me</div></div></div>
+                <div class="wire-drop" style="padding-top:10px"><div class="wire-clip">＋</div><div class="wire-drop-line"></div><div style="font-size:8px;color:var(--border);margin-top:2px">drop</div></div>
+                <div class="wire-card-wrap"><div class="wire-year-tag">1991</div><div class="wire-connector"></div><div class="wire-body"><div class="wire-art">🎤</div><div class="wire-name">Smells Like Teen Spirit</div></div></div>
+                <div class="wire-drop" style="padding-top:10px"><div class="wire-clip">＋</div><div class="wire-drop-line"></div><div style="font-size:8px;color:var(--border);margin-top:2px">drop</div></div>
+                <div class="wire-card-wrap"><div class="wire-year-tag">2002</div><div class="wire-connector"></div><div class="wire-body"><div class="wire-art">🎧</div><div class="wire-name">Lose Yourself</div></div></div>
+                <div class="wire-drop" style="padding-top:10px"><div class="wire-clip">＋</div><div class="wire-drop-line"></div><div style="font-size:8px;color:var(--border);margin-top:2px">drop</div></div>
+                <div class="wire-card-wrap"><div class="wire-year-tag">2019</div><div class="wire-connector"></div><div class="wire-body"><div class="wire-art">🌟</div><div class="wire-name">Blinding Lights</div></div></div>
+                <div class="wire-drop" style="padding-top:10px"><div class="wire-clip">＋</div><div class="wire-drop-line"></div><div style="font-size:8px;color:var(--border);margin-top:2px">drop</div></div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /timeline section -->
+
+        <!-- Lock In area (active player) -->
+        <div id="lockin-area" style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:10px 0;border-top:1px solid rgba(0,255,135,.15);background:rgba(0,255,135,.02)">
+          <span style="font-size:11px;color:var(--muted)">Select a slot first · guesses optional · give up to discard</span>
+          <div style="display:flex;align-items:center;gap:12px">
+            <button class="btn-lockin" onclick="handleLockIn()">🔒 Lock In</button>
+            <button class="btn-give-up" id="give-up-btn" onclick="handleGiveUp()">Give Up ×</button>
+          </div>
+        </div>
+
+        <!-- Steal Window — shown after lock in, before result -->
+        <div id="steal-window" class="steal-window hidden">
+          <div class="steal-countdown" id="steal-sec">10</div>
+          <div>
+            <div class="steal-msg-title">🔒 Locked in! Rivals can place steal tokens…</div>
+            <div class="steal-msg-sub">Others have 10s to pick a slot. You'll see the result after.</div>
+          </div>
+        </div>
+
+        <!-- Rival View — what other players see during steal window -->
+        <div id="rival-view" class="hidden" style="width:100%">
+          <div style="background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.25);border-radius:8px;padding:9px 12px;font-size:12px;margin-bottom:8px;display:flex;align-items:center;gap:8px">
+            <span style="color:var(--gold);font-weight:700">👥 Not your turn — Alex locked in!</span>
+            <span style="color:var(--muted)">Spend a 🪙 token to try to steal. Pick a slot — you're guessing where the card lands.</span>
+          </div>
+          <div class="rival-tl-header">🎵 Alex's Timeline — select a slot, then Lock In (first correct wins):</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px"><span style="background:rgba(180,79,255,.15);border:1px solid rgba(180,79,255,.3);padding:2px 8px;border-radius:4px;color:var(--np);font-weight:700">🔒 Alex placed here</span> — blocked · guess which other slot holds the true year</div>
+          <div class="timeline-a">
+            <div class="tl-inner">
+              <div class="token-drop-a" onclick="selectRivalToken(this)"><div class="tdz-inner">🪙</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🎸</div><div class="card-year-a">1975</div><div class="card-name-a">Bohemian Rhapsody</div></div>
+              <div class="token-drop-a" onclick="selectRivalToken(this)"><div class="tdz-inner">🪙</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🎹</div><div class="card-year-a">1985</div><div class="card-name-a">Take On Me</div></div>
+              <div class="token-drop-a disabled-slot" data-perm="1" title="Alex placed here — slot blocked"><div class="tdz-inner" style="border-color:rgba(180,79,255,.4);color:var(--np);font-size:16px">🔒</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🎤</div><div class="card-year-a">1991</div><div class="card-name-a">Smells Like Teen Spirit</div></div>
+              <div class="token-drop-a" onclick="selectRivalToken(this)"><div class="tdz-inner">🪙</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🎧</div><div class="card-year-a">2002</div><div class="card-name-a">Lose Yourself</div></div>
+              <div class="token-drop-a" onclick="selectRivalToken(this)"><div class="tdz-inner">🪙</div></div>
+              <div class="tl-card-a"><div class="card-art-a">🌟</div><div class="card-year-a">2019</div><div class="card-name-a">Blinding Lights</div></div>
+              <div class="token-drop-a" onclick="selectRivalToken(this)"><div class="tdz-inner">🪙</div></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px;padding:8px 0;border-top:1px solid rgba(255,215,0,.15)">
+            <span style="font-size:10px;color:var(--muted)">First to lock in correctly wins · 🪙 You have 2 tokens</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <button id="rival-lockin-btn" class="btn-lockin" style="font-size:14px;padding:10px 24px;opacity:.4;cursor:not-allowed;filter:none" disabled onclick="lockInRivalToken()">🪙 Lock In Token</button>
+              <button class="btn-give-up" style="font-size:12px;padding:10px 14px" onclick="clearRivalToken()">Pass (no steal)</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /center-col -->
+
+      <!-- RIGHT -->
+      <div class="right-panel">
+        <div class="panel-card">
+          <div class="panel-lbl">My Timeline</div>
+          <div class="my-pips">
+            <div class="my-pip on"></div><div class="my-pip on"></div><div class="my-pip on"></div>
+            <div class="my-pip on"></div><div class="my-pip on"></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px">5 / 10 cards to win</div>
+          <div class="prog-track"><div class="prog-fill" style="width:50%"></div></div>
+        </div>
+        <div class="panel-card">
+          <div class="token-row">🪙 2 tokens</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Use to steal opponent cards</div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-lbl">Turn Order</div>
+          <div class="order-row me">▶ You (now)</div>
+          <div class="order-row next">→ Jordan</div>
+          <div class="order-row next">→ Alex</div>
+          <div class="order-row next">→ Sam</div>
+        </div>
+      </div>
+
+    </div><!-- /game-board -->
+
+    <!-- Turn transition sits at bottom of frame -->
+    <div class="trans-host" id="trans-host">
+      <div class="turn-overlay" id="turn-overlay">
+        <div class="to-skip"><button class="skip-btn" onclick="skipTransition()">Skip →</button></div>
+        <div class="to-result">
+          <div class="to-thumb">🎸</div>
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">This round — Bohemian Rhapsody (1975):</div>
+            <div class="to-badges">
+              <span class="to-badge ok">Song ✓</span>
+              <span class="to-badge ok">Artist ✓</span>
+              <span class="to-badge bad">Placement ✗ — card discarded</span>
+            </div>
+          </div>
+        </div>
+        <div class="to-next">
+          <div>
+            <div class="to-next-lbl">Next up:</div>
+            <div class="to-next-name">Jordan's turn</div>
+          </div>
+          <div class="ring-wrap">
+            <svg width="52" height="52" style="transform:rotate(-90deg)">
+              <circle cx="26" cy="26" r="22" fill="none" stroke="#2a2a45" stroke-width="3"/>
+              <circle cx="26" cy="26" r="22" fill="none" stroke="#00d4ff" stroke-width="3"
+                stroke-dasharray="138.2" id="trans-ring"
+                style="transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 4px #00d4ff)"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;color:var(--nb)" id="trans-num">5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /desk-frame -->
+</div><!-- /tab desktop -->
+
+<!-- ════════════════════════════════════════
+     TAB 2 — GAME MOBILE
+════════════════════════════════════════ -->
+<div id="tab-mobile" class="tab-content">
+  <div class="demo-bar">
+    📱 Mobile layout at ~340px. Sidebar is behind a "Players ▸" bottom sheet. Timeline scrolls horizontally.
+  </div>
+  <div class="phone-wrap">
+    <div class="phone-lbl">iPhone 15 Pro · 393px</div>
+    <div class="phone">
+      <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+      <div class="phone-body">
+        <div class="ph-header">
+          <span class="ph-logo">🎵 BeatSpot</span>
+          <span style="background:var(--surface);border:1px solid var(--border);padding:1px 8px;border-radius:12px;font-size:10px;font-family:monospace;color:var(--gold);font-weight:800">BEAT</span>
+          <div class="ph-space"></div>
+          <button class="ph-btn">← Room</button>
+          <button class="ph-btn" style="color:var(--danger)">✕</button>
+        </div>
+        <div class="ph-turn-banner">🎵 YOUR TURN</div>
+        <div class="ph-center">
+          <div class="ph-art-wrap">
+            <div class="ph-art-bg">🎵</div>
+            <div class="ph-eq playing" id="mobile-eq">
+              <div class="ph-bar"></div><div class="ph-bar"></div><div class="ph-bar"></div>
+              <div class="ph-bar"></div><div class="ph-bar"></div>
+            </div>
+          </div>
+          <div class="ph-ctrls">
+            <button class="ph-ctrl">↺</button>
+            <button class="ph-ctrl primary">⏸</button>
+            <div style="font-size:10px;color:var(--muted)">0:23 / 0:30</div>
+          </div>
+          <div class="ph-timers">
+            <div class="ph-trow">
+              <div class="ph-tlbl">🎵 Audio</div>
+              <div class="ph-ttrack"><div class="ph-tfill a"></div></div>
+              <div class="ph-tval">0:23</div>
+            </div>
+            <div class="ph-trow">
+              <div class="ph-tlbl">⏰ Guess time</div>
+              <div class="ph-ttrack"><div class="ph-tfill g"></div></div>
+              <div class="ph-tval" style="color:var(--nb)">0:47</div>
+            </div>
+          </div>
+          <div class="ph-inputs">
+            <input class="ph-input" placeholder="Song name… (optional)" type="text">
+            <input class="ph-input" placeholder="Artist… (optional)" type="text">
+          </div>
+          <!-- Place prompt mobile -->
+          <div style="display:flex;align-items:center;gap:8px;width:100%;padding:4px 0">
+            <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#1a003d,#003d1a);border:2px dashed var(--np);display:flex;align-items:center;justify-content:center;font-size:18px;animation:dropPulse 1.5s ease-in-out infinite;flex-shrink:0">❓</div>
+            <div style="font-size:11px;color:var(--np);font-weight:700">Tap a slot below · then Lock In ↓</div>
+          </div>
+        </div>
+        <!-- Mobile timeline -->
+        <div class="ph-tl">
+          <div class="ph-drop"><div class="ph-dz">＋</div></div>
+          <div class="ph-card"><div class="ph-card-art">🎸</div><div class="ph-card-year">1975</div><div class="ph-card-name">Bohemian Rhapsody</div></div>
+          <div class="ph-drop"><div class="ph-dz">＋</div></div>
+          <div class="ph-card"><div class="ph-card-art">🎹</div><div class="ph-card-year">1985</div><div class="ph-card-name">Take On Me</div></div>
+          <div class="ph-drop"><div class="ph-dz">＋</div></div>
+          <div class="ph-card"><div class="ph-card-art">🎤</div><div class="ph-card-year">1991</div><div class="ph-card-name">Smells Like Teen Spirit</div></div>
+          <div class="ph-drop"><div class="ph-dz">＋</div></div>
+          <div class="ph-card"><div class="ph-card-art">🎧</div><div class="ph-card-year">2002</div><div class="ph-card-name">Lose Yourself</div></div>
+          <div class="ph-drop"><div class="ph-dz">＋</div></div>
+          <div class="ph-card"><div class="ph-card-art">🌟</div><div class="ph-card-year">2019</div><div class="ph-card-name">Blinding Lights</div></div>
+          <div class="ph-drop"><div class="ph-dz">＋</div></div>
+        </div>
+        <!-- Lock In row (below timeline) -->
+        <div style="padding:8px 12px;border-top:1px solid rgba(0,255,135,.2);display:flex;gap:8px;align-items:center;background:rgba(0,255,135,.03)">
+          <button class="btn-lockin" style="flex:1;font-size:13px;padding:10px 0">🔒 Lock In</button>
+          <button class="btn-give-up" style="font-size:12px;padding:10px 12px" id="mobile-giveup-btn">Give Up ×</button>
+        </div>
+
+        <!-- Players button -->
+        <div style="padding:8px 12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+          <button style="padding:7px 16px;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:20px;font-size:12px;cursor:pointer">Players ▸</button>
+          <span style="font-size:11px;color:var(--gold)">🪙 2 tokens</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 3 — RESULT DIALOG VARIANTS
+════════════════════════════════════════ -->
+<div id="tab-result" class="tab-content">
+  <div class="demo-bar">
+    🏆 Active player dialog — shown after lock-in resolves. Rivals get their own version (Tab 4 → Rival Dialog).
+    <button class="demo-btn green" onclick="openResultModal('all-correct')">Open Live Modal</button>
+  </div>
+
+  <!-- ── SECTION A: Active player outcomes ── -->
+  <div class="section-h" style="margin-bottom:6px">Active Player — All 9 Outcomes (song · artist · placement)</div>
+  <div class="result-demo-grid">
+
+    <!-- A1: ✓✓✓ All correct -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--ng);font-weight:700;margin-bottom:8px;letter-spacing:1px">✓ SONG &nbsp;✓ ARTIST &nbsp;✓ PLACEMENT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--ng);box-shadow:var(--glow-g);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Musical Savant! 🎸</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Perfect. Card added to your timeline.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Artist</div><div class="rm-value">Eagles</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Placement</div><div class="rm-value">1975–1985 ✓ · card kept</div></div>
+      </div>
+      <div style="color:var(--gold);font-size:12px;font-weight:700">+2 tokens 🪙🪙</div>
+    </div>
+
+    <!-- A2: ✓✓✗ Name+Artist correct, Placement wrong → card discarded, +2 tokens -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--gold);font-weight:700;margin-bottom:8px;letter-spacing:1px">✓ SONG &nbsp;✓ ARTIST &nbsp;✗ PLACEMENT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--gold);box-shadow:0 0 16px rgba(255,215,0,.3);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Perfect Guess, Wrong Spot 🎯</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">You knew the song but misjudged the era. Card discarded.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Artist</div><div class="rm-value">Eagles</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Placement</div><div class="rm-value">Too early — card discarded</div></div>
+      </div>
+      <div style="color:var(--gold);font-size:12px;font-weight:700">+2 tokens 🪙🪙 (guess was right!)</div>
+    </div>
+
+    <!-- A3: ✓✗✓ Name+Placement correct, Artist wrong → card kept, +1 token -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--gold);font-weight:700;margin-bottom:8px;letter-spacing:1px">✓ SONG &nbsp;✗ ARTIST &nbsp;✓ PLACEMENT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--gold);box-shadow:0 0 16px rgba(255,215,0,.3);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--ng);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">You Know the Tune, Not the Act 😅</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Placement was right, artist missed. Card kept.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Artist</div><div class="rm-value">You said: "The Eagles"</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Placement</div><div class="rm-value">Correct · card kept</div></div>
+      </div>
+      <div style="color:var(--gold);font-size:12px;font-weight:700">+1 token 🪙</div>
+    </div>
+
+    <!-- A4: ✗✓✓ Artist+Placement correct, Name wrong → card kept, +1 token -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--gold);font-weight:700;margin-bottom:8px;letter-spacing:1px">✗ SONG &nbsp;✓ ARTIST &nbsp;✓ PLACEMENT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--gold);box-shadow:0 0 16px rgba(255,215,0,.3);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--ng);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Knew the Band, Not the Song 🤷</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Good ear for placement. Terrible memory for titles.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Song Name</div><div class="rm-value">You said: "Life in the Fast Lane"</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Artist</div><div class="rm-value">Eagles</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Placement</div><div class="rm-value">Correct · card kept</div></div>
+      </div>
+      <div style="color:var(--gold);font-size:12px;font-weight:700">+1 token 🪙</div>
+    </div>
+
+    <!-- A5: ✓✗✗ Name only correct → card discarded, +1 token -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:8px;letter-spacing:1px">✓ SONG &nbsp;✗ ARTIST &nbsp;✗ PLACEMENT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--danger);box-shadow:0 0 16px rgba(255,68,102,.25);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Got the Song, Lost the Plot 😬</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Recognized the title but missed everything else. Card discarded.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Artist</div><div class="rm-value">You said: "Fleetwood Mac"</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Placement</div><div class="rm-value">Wrong era — discarded</div></div>
+      </div>
+      <div style="color:var(--gold);font-size:12px;font-weight:700">+1 token 🪙</div>
+    </div>
+
+    <!-- A6: ✗✓✗ Artist only correct → card discarded, +1 token -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:8px;letter-spacing:1px">✗ SONG &nbsp;✓ ARTIST &nbsp;✗ PLACEMENT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--danger);box-shadow:0 0 16px rgba(255,68,102,.25);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">One-Trick Band Knowledge 🥁</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Band fan, clearly. Year and title? No idea. Card discarded.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Song Name</div><div class="rm-value">You said: "Desperado"</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Artist</div><div class="rm-value">Eagles</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Placement</div><div class="rm-value">Wrong era — discarded</div></div>
+      </div>
+      <div style="color:var(--gold);font-size:12px;font-weight:700">+1 token 🪙</div>
+    </div>
+
+    <!-- A7: ✗✗✓ Placement only correct → card kept, no tokens -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:8px;letter-spacing:1px">✗ SONG &nbsp;✗ ARTIST &nbsp;✓ PLACEMENT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--nb);box-shadow:var(--glow-b);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--ng);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Silent But Correct 🤫</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">No guesses, but somehow nailed the era. Card kept!</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Song Name</div><div class="rm-value">No guess</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Artist</div><div class="rm-value">No guess</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Placement</div><div class="rm-value">Correct · card kept</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:12px">No tokens earned.</div>
+    </div>
+
+    <!-- A8: ✗✗✗ All wrong → card discarded, no tokens -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--danger);font-weight:700;margin-bottom:8px;letter-spacing:1px">✗ SONG &nbsp;✗ ARTIST &nbsp;✗ PLACEMENT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--danger);box-shadow:0 0 16px rgba(255,68,102,.3);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Did You Even Listen? 😂</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Zero for three. Legendary fail. Card discarded.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Song Name</div><div class="rm-value">You said: "Sweet Home Chicago"</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Artist</div><div class="rm-value">You said: "Led Zeppelin"</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Placement</div><div class="rm-value">Way off — discarded</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:12px">No tokens earned.</div>
+    </div>
+
+    <!-- A9: Card Stolen (✓✓✓ but token was there) -->
+    <div class="result-card-inline" style="grid-column:1/-1;max-width:340px">
+      <div style="font-size:10px;color:var(--np);font-weight:700;margin-bottom:8px;letter-spacing:1px">✓ SONG &nbsp;✓ ARTIST &nbsp;✓ PLACEMENT — BUT STOLEN</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--np);box-shadow:var(--glow-p);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">PICKPOCKETED! 😤</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Correct on everything. But Alex had a token right there.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Artist</div><div class="rm-value">Eagles</div></div>
+        <div class="rm-row meh"><div class="rm-icon">🪙</div><div class="rm-field">Stolen by Alex</div><div class="rm-value">Token was on your slot</div></div>
+      </div>
+      <div style="color:var(--np);font-size:12px;font-weight:700">Alex gets the card. You keep your tokens. 💀</div>
+    </div>
+
+  </div>
+
+  <!-- ── SECTION B: Rival outcomes (Steal mode) ── -->
+  <div class="section-h" style="margin:24px 0 6px">Rival Player — Steal Mode Outcomes (see Tab 4 for the full rival dialog layout)</div>
+  <div class="result-demo-grid">
+
+    <!-- B0: Passed — didn't try to steal -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:8px;letter-spacing:1px">PASSED — DID NOT PLACE A TOKEN</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--ng);box-shadow:var(--glow-g);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Card Revealed 🎵</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">You didn't attempt a steal. Alex placed it correctly.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">🎵</div><div class="rm-field">Card revealed</div><div class="rm-value">Hotel California · Eagles · 1977</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Alex's result</div><div class="rm-value">Song ✓ · Artist ✓ · Placed ✓</div></div>
+        <div class="rm-row meh"><div class="rm-icon">—</div><div class="rm-field">Your steal</div><div class="rm-value">You passed this round</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:12px">No token change. Alex keeps the card.</div>
+    </div>
+
+    <!-- B0b: Passed — Alex failed, card discarded -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:8px;letter-spacing:1px">PASSED — ALEX PLACED WRONG · CARD DISCARDED</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--danger);box-shadow:0 0 16px rgba(255,68,102,.25);position:relative;opacity:.7">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Card Discarded 💨</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Alex missed the placement. Card goes to the discard pile.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">🎵</div><div class="rm-field">Card revealed</div><div class="rm-value">Hotel California · Eagles · 1977</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Alex's result</div><div class="rm-value">Placed ✗ — card discarded</div></div>
+        <div class="rm-row meh"><div class="rm-icon">—</div><div class="rm-field">Your steal</div><div class="rm-value">You passed — nothing to steal</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:12px">No one gets the card this round.</div>
+    </div>
+
+    <!-- B1: Steal success -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--ng);font-weight:700;margin-bottom:8px;letter-spacing:1px">TOKEN WAS IN THE RIGHT SLOT 🎯</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--ng);box-shadow:var(--glow-g);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Heist Complete! 🤑</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Your token landed exactly where Alex placed the card. It's yours now.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row meh"><div class="rm-icon">🪙</div><div class="rm-field">Token spent</div><div class="rm-value">−1 token</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Steal result</div><div class="rm-value">Hotel California — yours!</div></div>
+      </div>
+      <div style="color:var(--ng);font-size:12px;font-weight:700">Card added to your timeline 🎊</div>
+    </div>
+
+    <!-- B2: Steal failed — wrong slot -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--danger);font-weight:700;margin-bottom:8px;letter-spacing:1px">TOKEN IN WRONG SLOT ✗</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--danger);box-shadow:0 0 16px rgba(255,68,102,.25);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">So Close, No Card 😔</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Your token was in the wrong slot. Alex placed it next door.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row meh"><div class="rm-icon">🪙</div><div class="rm-field">Token spent</div><div class="rm-value">−1 token</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Steal result</div><div class="rm-value">Missed — card stays with Alex</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:12px">Token is gone. Better luck next round.</div>
+    </div>
+
+    <!-- B3: Beaten to the punch — correct slot but another rival was first -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--danger);font-weight:700;margin-bottom:8px;letter-spacing:1px">CORRECT SLOT — BUT JORDAN GOT THERE FIRST ✗</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--danger);box-shadow:0 0 16px rgba(255,68,102,.25);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Beaten to the Punch 😤</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">You picked the right slot — but Jordan's token was already there. That slot was taken.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Your read</div><div class="rm-value">Correct slot identified</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Placement rejected</div><div class="rm-value">Slot already taken by Jordan</div></div>
+        <div class="rm-row bad"><div class="rm-icon">💸</div><div class="rm-field">Token lost</div><div class="rm-value">Consumed even though blocked</div></div>
+      </div>
+      <div style="color:var(--danger);font-size:12px;font-weight:700">Jordan steals the card. You lose a token. 💔</div>
+    </div>
+
+  </div>
+
+  <!-- ── SECTION C: Race mode ── -->
+  <div class="section-h" style="margin:24px 0 6px">Race Mode — Outcomes</div>
+  <div class="result-demo-grid">
+
+    <!-- C1: Race winner -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--np);font-weight:700;margin-bottom:8px;letter-spacing:1px">RACE MODE — FIRST CORRECT GUESS ⚡</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--np);box-shadow:var(--glow-p);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Lightning Reflexes! ⚡</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">You submitted both correct before anyone else. Card is yours.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div>
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Artist</div><div class="rm-value">Eagles</div></div>
+        <div class="rm-row ok"><div class="rm-icon">🏁</div><div class="rm-field">Race result</div><div class="rm-value">First correct — card won!</div></div>
+      </div>
+      <div style="color:var(--np);font-size:12px;font-weight:700">Card placed on your timeline. No tokens — it's a race! 🏆</div>
+    </div>
+
+    <!-- C2: Race loser (too slow) -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:8px;letter-spacing:1px">RACE MODE — SOMEONE ELSE GOT IT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--border);opacity:.7;position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:15px;font-weight:900;margin-bottom:3px">Pipped at the Post 😤</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">You were right — but Jordan got there 0.4s ahead of you.</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row meh"><div class="rm-icon">🏁</div><div class="rm-field">Race result</div><div class="rm-value">Jordan was faster</div></div>
+        <div class="rm-row ok"><div class="rm-icon">ℹ️</div><div class="rm-field">Card revealed</div><div class="rm-value">Hotel California · Eagles · 1977</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:12px">Card goes to Jordan. Next round — be faster.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 4 — RIVAL RESULT DIALOG
+════════════════════════════════════════ -->
+<div id="tab-transition" class="tab-content">
+  <div class="demo-bar">
+    👥 Same modal component as Tab 3 — rivals get their own version showing the card reveal + their steal outcome.
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin-bottom:20px">
+    <div style="background:rgba(0,255,135,.05);border:1px solid rgba(0,255,135,.15);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--muted)">
+      <div style="color:var(--ng);font-weight:700;margin-bottom:4px">Same component, different content</div>
+      Both the active player and rivals get a Result Dialog modal after each turn. The modal is the same UI — what changes is what's inside. Active player sees their guesses and tokens. Rivals see the card reveal, Alex's outcome, and their own steal result (or a "you passed" note).
+    </div>
+    <div style="background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.15);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--muted)">
+      <div style="color:var(--nb);font-weight:700;margin-bottom:4px">Skip = ready for next turn</div>
+      The auto-close countdown bar at the bottom of the modal acts as the between-turns timer. Skip closes the modal early — the player then waits on the game board. The server fires <code>turn-started</code> for everyone simultaneously on the fixed timer, regardless of who clicked Skip.
+    </div>
+  </div>
+
+  <div class="section-h" style="margin-bottom:12px">Rival Dialog — Structure</div>
+
+  <!-- Rival dialog anatomy -->
+  <div style="max-width:390px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;box-shadow:0 0 40px rgba(0,0,0,.7);margin-bottom:24px">
+    <div style="font-size:11px;font-weight:700;color:var(--nb);text-align:center;margin-bottom:6px;letter-spacing:1px">ALEX'S TURN</div>
+    <div style="width:100px;height:100px;border-radius:12px;margin:0 auto 16px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid var(--ng);box-shadow:var(--glow-g);position:relative">
+      🎸<span style="position:absolute;bottom:-9px;right:-9px;background:var(--gold);color:#000;font-weight:900;font-size:11px;padding:2px 7px;border-radius:5px">1977</span>
+    </div>
+    <div style="font-size:17px;font-weight:900;margin-bottom:2px;text-align:center">Hotel California</div>
+    <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px">Eagles · 1977</div>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px">
+      <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Alex's result</div><div class="rm-value">Song ✓ · Artist ✓ · Placed ✓</div></div>
+      <div class="rm-row meh"><div class="rm-icon">—</div><div class="rm-field">Your steal</div><div class="rm-value">You passed this round</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px">Next up: <strong style="color:var(--nb)">Jordan's turn</strong></div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:10px">
+      <button class="btn-gotit">Skip →</button>
+      <button class="btn-full-song">▶ Full Song</button>
+    </div>
+    <div style="height:3px;background:var(--nb);border-radius:2px;transform-origin:left;animation:shrinkBar 5s linear forwards"></div>
+  </div>
+
+  <!-- Inline variant grid for rivals -->
+  <div class="section-h" style="margin-bottom:10px">Rival Dialog — All Variants</div>
+  <div class="result-demo-grid">
+
+    <!-- R1: Passed, Alex succeeded -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:8px;letter-spacing:1px">YOU PASSED · ALEX KEPT THE CARD</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--ng);box-shadow:var(--glow-g);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:14px;font-weight:900;margin-bottom:3px">Card Revealed 🎵</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Alex's result</div><div class="rm-value">Song ✓ · Artist ✓ · Placed ✓</div></div>
+        <div class="rm-row meh"><div class="rm-icon">—</div><div class="rm-field">Your steal</div><div class="rm-value">You passed</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:11px">No token change.</div>
+    </div>
+
+    <!-- R2: Passed, Alex failed (card discarded) -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:8px;letter-spacing:1px">YOU PASSED · CARD DISCARDED</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--danger);box-shadow:0 0 16px rgba(255,68,102,.2);position:relative;opacity:.7">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:14px;font-weight:900;margin-bottom:3px">Card Discarded 💨</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Alex's result</div><div class="rm-value">Placed ✗ — card discarded</div></div>
+        <div class="rm-row meh"><div class="rm-icon">—</div><div class="rm-field">Your steal</div><div class="rm-value">You passed — nothing to steal</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:11px">No one gets the card.</div>
+    </div>
+
+    <!-- R3: Steal success -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--ng);font-weight:700;margin-bottom:8px;letter-spacing:1px">YOU STOLE IT · TOKEN IN RIGHT SLOT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--ng);box-shadow:var(--glow-g);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:14px;font-weight:900;margin-bottom:3px">Heist Complete! 🤑</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Alex's result</div><div class="rm-value">Placed ✓ — but you were there!</div></div>
+        <div class="rm-row ok"><div class="rm-icon">🪙</div><div class="rm-field">Your steal</div><div class="rm-value">Token in correct slot — you win!</div></div>
+      </div>
+      <div style="color:var(--ng);font-size:11px;font-weight:700">Card added to your timeline 🎊 · −1 token</div>
+    </div>
+
+    <!-- R4: Steal failed — wrong slot -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--danger);font-weight:700;margin-bottom:8px;letter-spacing:1px">YOU TRIED · TOKEN IN WRONG SLOT</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--danger);box-shadow:0 0 16px rgba(255,68,102,.2);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:14px;font-weight:900;margin-bottom:3px">So Close, No Card 😔</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Alex's result</div><div class="rm-value">Placed ✓ — card stays with Alex</div></div>
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Your steal</div><div class="rm-value">Wrong slot — token lost</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:11px">−1 token. Better luck next round.</div>
+    </div>
+
+    <!-- R5: Beaten to the punch -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--danger);font-weight:700;margin-bottom:8px;letter-spacing:1px">CORRECT SLOT — TAKEN BY JORDAN FIRST</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--danger);box-shadow:0 0 16px rgba(255,68,102,.2);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:14px;font-weight:900;margin-bottom:3px">Beaten to the Punch 😤</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Your steal</div><div class="rm-value">Slot taken by Jordan — rejected</div></div>
+        <div class="rm-row bad"><div class="rm-icon">💸</div><div class="rm-field">Token</div><div class="rm-value">Lost even though blocked</div></div>
+        <div class="rm-row ok"><div class="rm-icon">🪙</div><div class="rm-field">Jordan</div><div class="rm-value">Got there first — wins the card</div></div>
+      </div>
+      <div style="color:var(--danger);font-size:11px;font-weight:700">−1 token. Jordan keeps the card. 💔</div>
+    </div>
+
+    <!-- R6: Race mode — someone else won -->
+    <div class="result-card-inline">
+      <div style="font-size:10px;color:var(--np);font-weight:700;margin-bottom:8px;letter-spacing:1px">RACE MODE · JORDAN GOT IT FIRST</div>
+      <div style="width:86px;height:86px;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--np);box-shadow:var(--glow-p);position:relative">
+        🎸<span style="position:absolute;bottom:-8px;right:-8px;background:var(--gold);color:#000;font-weight:900;font-size:10px;padding:2px 6px;border-radius:4px">1977</span>
+      </div>
+      <div style="font-size:14px;font-weight:900;margin-bottom:3px">Pipped at the Post ⚡</div>
+      <div style="display:flex;flex-direction:column;gap:5px;text-align:left;margin-bottom:8px">
+        <div class="rm-row ok"><div class="rm-icon">🎵</div><div class="rm-field">Card revealed</div><div class="rm-value">Hotel California · Eagles · 1977</div></div>
+        <div class="rm-row meh"><div class="rm-icon">🏁</div><div class="rm-field">Race result</div><div class="rm-value">Jordan submitted first</div></div>
+      </div>
+      <div style="color:var(--muted);font-size:11px">Jordan gets the card. Be faster next time.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 5 — MID-GAME JOIN
+════════════════════════════════════════ -->
+<div id="tab-midgame" class="tab-content">
+  <div class="demo-bar">
+    🚪 Players who join an in-progress game land in spectator mode and enter at the next turn boundary.
+    <button class="demo-btn" onclick="showMGState('joining')">State 1: Joining</button>
+    <button class="demo-btn" onclick="showMGState('spectator')">State 2: Spectating</button>
+  </div>
+
+  <!-- State 1: Joining -->
+  <div id="mg-joining" class="mg-state show">
+    <div style="max-width:520px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+      <div class="frame-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="url-bar">localhost:5173</div>
+      </div>
+      <div class="game-header">
+        <span class="game-logo">🎵 BeatSpot</span>
+      </div>
+      <div style="padding:28px;display:flex;flex-direction:column;gap:16px">
+        <div style="text-align:center">
+          <div style="font-size:22px;font-weight:900;margin-bottom:4px">Join a Game</div>
+          <div style="font-size:13px;color:var(--muted)">Enter a room code to join</div>
+        </div>
+        <div>
+          <div class="field-lbl" style="margin-bottom:4px">Your Name</div>
+          <input class="guess-input" type="text" placeholder="Enter your name" value="Taylor">
+        </div>
+        <div>
+          <div class="field-lbl" style="margin-bottom:4px">Room Code</div>
+          <input class="guess-input" type="text" style="font-family:monospace;letter-spacing:4px;font-size:20px;text-align:center" value="BEAT">
+        </div>
+        <!-- Game in progress indicator -->
+        <div class="joining-badge">
+          <span class="spec-pulse"></span> Game in progress — you'll join as a spectator
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:12px;color:var(--muted)">
+          ℹ️ A game is currently active in this room with 3 players. You'll watch the current round finish, then join as a full player on the next turn.
+        </div>
+        <button class="btn-submit" style="width:100%;min-height:48px;font-size:15px">Join as Spectator</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- State 2: Spectator view -->
+  <div id="mg-spectator" class="mg-state">
+    <div class="desk-frame" style="max-width:900px">
+      <div class="frame-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="url-bar">localhost:5173/room/BEAT/game — Spectating</div>
+      </div>
+      <div class="game-header">
+        <span class="game-logo">🎵 BeatSpot</span>
+        <span class="room-badge">BEAT</span>
+        <div class="hdr-space"></div>
+        <button class="hdr-btn">✕ Leave</button>
+      </div>
+      <!-- Spectator banner -->
+      <div style="padding:12px 16px;border-bottom:1px solid rgba(0,212,255,.2)">
+        <div class="spectator-bar">
+          <div class="spec-title"><span class="spec-pulse"></span> Spectating — Jordan's Turn</div>
+          <div class="spec-sub">You'll join the game as a full player on the next turn. Sit tight!</div>
+          <div style="margin-top:8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+            <span style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);padding:3px 12px;border-radius:12px;font-size:11px;color:var(--nb)">Win goal: 10 cards</span>
+            <span style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);padding:3px 12px;border-radius:12px;font-size:11px;color:var(--nb)">Mode: Steal</span>
+            <span style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);padding:3px 12px;border-radius:12px;font-size:11px;color:var(--nb)">Rounds played: 7</span>
+          </div>
+        </div>
+      </div>
+      <!-- Spectator game board (observe others, no controls) -->
+      <div style="padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+        <div style="background:var(--bg);border:2px solid var(--nb);border-radius:10px;padding:12px;box-shadow:var(--glow-b)">
+          <div style="font-size:12px;font-weight:700;color:var(--nb);margin-bottom:6px">⚡ Jordan (active)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px">
+            <div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted)">4 cards — guessing now…</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">Alex</div>
+          <div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px">
+            <div class="pip on"></div><div class="pip on"></div><div class="pip on"></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted)">3 cards</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">Sam</div>
+          <div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px">
+            <div class="pip on"></div><div class="pip on"></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted)">2 cards</div>
+        </div>
+      </div>
+      <!-- Your joining status -->
+      <div style="margin:0 14px 14px;background:rgba(0,255,135,.05);border:1px solid rgba(0,255,135,.2);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:14px;font-weight:700;color:var(--ng);margin-bottom:4px">You'll join on the next turn!</div>
+        <div style="font-size:12px;color:var(--muted)">Your timeline will start empty. Good luck, Taylor!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SHARED RESULT MODAL
+════════════════════════════════════════ -->
+<div class="modal-overlay" id="result-modal">
+  <div class="result-modal">
+    <div class="rm-card-img" id="rm-art">🎸<div class="rm-year-badge" id="rm-year">1977</div></div>
+    <div class="rm-header" id="rm-header">Musical Savant! 🎸</div>
+    <div class="rm-sub" id="rm-sub">You nailed every single part. Show off.</div>
+    <div class="rm-rows" id="rm-rows">
+      <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div>
+      <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Artist</div><div class="rm-value">Eagles</div></div>
+      <div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Timeline Slot</div><div class="rm-value">Between 1975–1985 ✓</div></div>
+    </div>
+    <div class="rm-tokens" id="rm-tokens">You earned 2 tokens! 🪙🪙</div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px">
+      <button class="btn-gotit" onclick="closeResultModal()">Got it!</button>
+      <button class="btn-full-song">▶ Full Song</button>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:8px">Full Song plays until <code>turn-started</code> fires — no one is held waiting</div>
+    <div class="rm-autoclose" id="rm-autobar" key="1"></div>
+  </div>
+</div>
+
+<script>
+/* ── TAB SWITCHING ── */
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* ── TIMELINE TOGGLE ── */
+function switchTL(opt, btn) {
+  document.querySelectorAll('.tl-opt').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['a','b','c'].forEach(id => {
+    const el = document.getElementById('tl-' + id);
+    if (el) el.classList.toggle('hidden', id !== opt);
+  });
+}
+
+/* ── AUDIO + TIMER SIMULATION ── */
+let playing = false, audioSec = 23, guessSec = 47;
+let audioInterval = null, guessInterval = null;
+
+function togglePlayPause() {
+  playing = !playing;
+  const btn = document.getElementById('play-btn');
+  const eq = document.getElementById('desktop-eq');
+  if (btn) btn.textContent = playing ? '⏸' : '▶';
+  if (eq) eq.classList.toggle('playing', playing);
+  if (playing) {
+    if (!audioInterval) audioInterval = setInterval(tickAudio, 1000);
+    // Guess timer starts on first play and runs independently — pausing audio doesn't stop it
+    if (!guessInterval) guessInterval = setInterval(tickGuess, 1000);
+  } else {
+    clearInterval(audioInterval); audioInterval = null;
+    // Intentionally NOT clearing guessInterval — server guess timer is independent of audio playback
+  }
+}
+
+function tickAudio() {
+  if (audioSec <= 0) { clearInterval(audioInterval); audioInterval = null; return; }
+  audioSec--;
+  const fill = document.getElementById('audio-fill');
+  const val = document.getElementById('audio-val');
+  if (fill) fill.style.width = (audioSec / 30 * 100) + '%';
+  if (val) val.textContent = '0:' + String(audioSec).padStart(2,'0');
+}
+
+function tickGuess() {
+  if (guessSec <= 0) { clearInterval(guessInterval); guessInterval = null; return; }
+  guessSec--;
+  const fill = document.getElementById('guess-fill');
+  const val = document.getElementById('guess-val');
+  const danger = guessSec <= 10;
+  if (fill) {
+    fill.style.width = (guessSec / 60 * 100) + '%';
+    fill.className = 'timer-fill guess' + (danger ? ' flash' : '');
+  }
+  if (val) {
+    val.textContent = '0:' + String(guessSec).padStart(2,'0');
+    val.className = 'timer-val' + (danger ? ' red' : '');
+  }
+}
+
+function restartAudio() {
+  audioSec = 30;
+  const fill = document.getElementById('audio-fill');
+  const val = document.getElementById('audio-val');
+  if (fill) fill.style.width = '100%';
+  if (val) val.textContent = '0:30';
+}
+
+/* ── DROP ZONE SELECTION ── */
+function selectDrop(el) {
+  document.querySelectorAll('.drop-a').forEach(d => d.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+/* ── GIVE UP ── */
+let giveUpCount = 0, giveUpTimer = null;
+function handleGiveUp() {
+  const btn = document.getElementById('give-up-btn');
+  giveUpCount++;
+  if (giveUpCount === 1) {
+    btn.textContent = 'Really? Click again!';
+    btn.classList.add('confirming');
+    clearTimeout(giveUpTimer);
+    giveUpTimer = setTimeout(() => { giveUpCount = 0; btn.textContent = 'Give Up'; btn.classList.remove('confirming'); }, 3000);
+  } else {
+    btn.textContent = 'Given up!';
+    btn.classList.remove('confirming');
+    btn.disabled = true;
+    giveUpCount = 0;
+  }
+}
+
+/* ── RESULT MODAL ── */
+const variants = {
+  'all-correct': {
+    header: 'Musical Savant! 🎸',
+    sub: 'You nailed every single part. Show off.',
+    rows: '<div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div><div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Artist</div><div class="rm-value">Eagles</div></div><div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Timeline Slot</div><div class="rm-value">Between 1975–1985 ✓</div></div>',
+    tokens: 'You earned 2 tokens! 🪙🪙',
+    border: '#00ff87', glow: 'var(--glow-g)'
+  },
+  'partial': {
+    header: 'You Know the Tune, Not the Act 😅',
+    sub: 'One out of two ain\'t bad… actually it kind of is.',
+    rows: '<div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div><div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Artist</div><div class="rm-value">You said: "The Eagles"</div></div><div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Timeline Slot</div><div class="rm-value">Correct placement</div></div>',
+    tokens: 'You earned 1 token! 🪙',
+    border: '#ffd700', glow: '0 0 18px rgba(255,215,0,.35)'
+  },
+  'all-wrong': {
+    header: 'Did You Even Listen? 😂',
+    sub: 'Zero for three. Legendary fail. Card is discarded.',
+    rows: '<div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Song Name</div><div class="rm-value">You said: "Sweet Home Chicago"</div></div><div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Artist</div><div class="rm-value">You said: "Led Zeppelin"</div></div><div class="rm-row bad"><div class="rm-icon">❌</div><div class="rm-field">Timeline Slot</div><div class="rm-value">Way off — discarded</div></div>',
+    tokens: 'No tokens earned.',
+    border: '#ff4466', glow: '0 0 18px rgba(255,68,102,.35)'
+  },
+  'stolen': {
+    header: 'PICKPOCKETED! 😤',
+    sub: 'Alex placed a token on that exact slot. Your card, their win.',
+    rows: '<div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Song Name</div><div class="rm-value">Hotel California</div></div><div class="rm-row ok"><div class="rm-icon">✅</div><div class="rm-field">Artist</div><div class="rm-value">Eagles</div></div><div class="rm-row meh"><div class="rm-icon">🪙</div><div class="rm-field">Stolen by Alex</div><div class="rm-value">Their token was on that slot</div></div>',
+    tokens: 'Alex gets the card. You keep your tokens. 💀',
+    border: '#b44fff', glow: 'var(--glow-p)'
+  }
+};
+
+function openResultModal(variant) {
+  const v = variants[variant] || variants['all-correct'];
+  document.getElementById('rm-header').textContent = v.header;
+  document.getElementById('rm-sub').textContent = v.sub;
+  document.getElementById('rm-rows').innerHTML = v.rows;
+  document.getElementById('rm-tokens').textContent = v.tokens;
+  const art = document.getElementById('rm-art');
+  art.style.borderColor = v.border;
+  art.style.boxShadow = v.glow;
+  // Re-trigger autoclose animation
+  const bar = document.getElementById('rm-autobar');
+  bar.style.animation = 'none';
+  bar.offsetHeight; // reflow
+  bar.style.animation = 'shrinkBar 3s linear forwards';
+  document.getElementById('result-modal').classList.add('open');
+  setTimeout(() => closeResultModal(), 8000);
+}
+
+function closeResultModal() {
+  document.getElementById('result-modal').classList.remove('open');
+}
+
+/* ── TURN TRANSITION ── */
+let transInterval = null, transSec = 5;
+function showTransition() {
+  const overlay = document.getElementById('turn-overlay');
+  if (!overlay) return;
+  transSec = 5;
+  document.getElementById('trans-num').textContent = '5';
+  document.getElementById('trans-ring').style.strokeDashoffset = '0';
+  overlay.classList.add('show');
+  document.getElementById('trans-host').scrollIntoView({behavior:'smooth',block:'end'});
+  clearInterval(transInterval);
+  transInterval = setInterval(() => {
+    transSec--;
+    const ring = document.getElementById('trans-ring');
+    const num = document.getElementById('trans-num');
+    if (ring) ring.style.strokeDashoffset = ((5 - transSec) / 5 * 138.2).toFixed(1);
+    if (num) num.textContent = transSec;
+    if (transSec <= 0) skipTransition();
+  }, 1000);
+}
+
+function skipTransition() {
+  clearInterval(transInterval);
+  const overlay = document.getElementById('turn-overlay');
+  if (overlay) overlay.classList.remove('show');
+}
+
+/* ── MID-GAME STATES ── */
+function showMGState(state) {
+  document.querySelectorAll('.mg-state').forEach(el => el.classList.remove('show'));
+  document.getElementById('mg-' + state).classList.add('show');
+  document.querySelectorAll('.midgame-toggle .demo-btn').forEach(b => b.classList.remove('green'));
+}
+
+/* ── LOCK IN SIMULATION ── */
+let stealInterval = null, stealSec = 10;
+function handleLockIn() {
+  const area = document.getElementById('lockin-area');
+  const win = document.getElementById('steal-window');
+  const rv = document.getElementById('rival-view');
+  if (area) area.classList.add('hidden');
+  if (rv) rv.classList.add('hidden');
+  if (win) win.classList.remove('hidden');
+  stealSec = 10;
+  document.getElementById('steal-sec').textContent = '10';
+  clearInterval(stealInterval);
+  stealInterval = setInterval(() => {
+    stealSec--;
+    const el = document.getElementById('steal-sec');
+    if (el) el.textContent = stealSec;
+    if (stealSec <= 0) {
+      clearInterval(stealInterval);
+      if (win) win.classList.add('hidden');
+      if (area) area.classList.remove('hidden');
+      openResultModal('all-correct');
+    }
+  }, 1000);
+}
+
+function simulateLockIn() {
+  // Switch to Tab 1 first if needed
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-desktop').classList.add('active');
+  document.querySelector('.tab-btn').classList.add('active');
+  handleLockIn();
+}
+
+/* ── RIVAL TOKEN VIEW ── */
+function showRivalView() {
+  const area = document.getElementById('lockin-area');
+  const rv = document.getElementById('rival-view');
+  const win = document.getElementById('steal-window');
+  if (area) area.classList.add('hidden');
+  if (win) win.classList.add('hidden');
+  if (rv) rv.classList.remove('hidden');
+  // Reset state
+  rivalLockedIn = false;
+  document.querySelectorAll('#rival-view .token-drop-a').forEach(d => {
+    d.classList.remove('placed', 'disabled-slot');
+    const inner = d.querySelector('.tdz-inner');
+    if (inner && !d.dataset.perm) inner.textContent = '🪙';
+  });
+  document.querySelectorAll('#rival-view .token-drop-a[data-perm]').forEach(d => d.classList.add('disabled-slot'));
+  const passBtn = document.querySelector('#rival-view .btn-give-up');
+  if (passBtn) passBtn.disabled = false;
+  const btn = document.getElementById('rival-lockin-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '🪙 Lock In Token'; btn.style.opacity = '.4'; btn.style.cursor = 'not-allowed'; btn.style.filter = 'none'; }
+}
+
+let rivalLockedIn = false;
+
+function selectRivalToken(el) {
+  if (rivalLockedIn) return;
+  // Allow changing selection freely until lock in
+  document.querySelectorAll('#rival-view .token-drop-a:not(.disabled-slot)').forEach(d => {
+    d.classList.remove('placed');
+    d.querySelector('.tdz-inner').textContent = '🪙';
+  });
+  el.classList.add('placed');
+  el.querySelector('.tdz-inner').textContent = '🪙';
+  // Enable the Lock In button
+  const btn = document.getElementById('rival-lockin-btn');
+  if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; btn.style.filter = ''; }
+}
+
+function lockInRivalToken() {
+  const selected = document.querySelector('#rival-view .token-drop-a.placed');
+  if (!selected) return;
+  rivalLockedIn = true;
+  // Disable all unselected slots — commitment made
+  document.querySelectorAll('#rival-view .token-drop-a:not(.placed)').forEach(d => d.classList.add('disabled-slot'));
+  const btn = document.getElementById('rival-lockin-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '✓ Token Locked In'; btn.style.opacity = '.6'; btn.style.cursor = 'not-allowed'; }
+  document.querySelector('#rival-view .btn-give-up').disabled = true;
+}
+
+function clearRivalToken() {
+  rivalLockedIn = false;
+  document.querySelectorAll('#rival-view .token-drop-a').forEach(d => {
+    d.classList.remove('placed', 'disabled-slot');
+    const inner = d.querySelector('.tdz-inner');
+    if (inner && !d.dataset.perm) inner.textContent = '🪙';
+  });
+  // Re-disable permanently blocked slots (Alex's placement)
+  document.querySelectorAll('#rival-view .token-drop-a[data-perm]').forEach(d => d.classList.add('disabled-slot'));
+  const passBtn = document.querySelector('#rival-view .btn-give-up');
+  if (passBtn) passBtn.disabled = false;
+  const btn = document.getElementById('rival-lockin-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '🪙 Lock In Token'; btn.style.opacity = '.4'; btn.style.cursor = 'not-allowed'; btn.style.filter = 'none'; }
+  const rv = document.getElementById('rival-view');
+  const area = document.getElementById('lockin-area');
+  if (rv) rv.classList.add('hidden');
+  if (area) area.classList.remove('hidden');
+}
+
+/* close modal on backdrop click */
+document.getElementById('result-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeResultModal();
+});
+</script>
+</body>
+</html>

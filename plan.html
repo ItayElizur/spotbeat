@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeatSpot — Game Design Plan</title>
+<style>
+:root {
+  --bg: #08080f;
+  --card: #111120;
+  --surface: #1a1a2e;
+  --border: #2a2a45;
+  --text: #f0f0ff;
+  --muted: #8888aa;
+  --ng: #00ff87;
+  --np: #b44fff;
+  --nb: #00d4ff;
+  --nk: #ff2d9b;
+  --gold: #ffd700;
+  --danger: #ff4466;
+  --grad: linear-gradient(135deg, #00ff87, #00d4ff);
+  --grad2: linear-gradient(135deg, #b44fff, #ff2d9b);
+  --glow-g: 0 0 18px rgba(0,255,135,.35);
+  --glow-p: 0 0 18px rgba(180,79,255,.35);
+  --glow-b: 0 0 18px rgba(0,212,255,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+
+/* ── NAV ── */
+nav{background:rgba(8,8,15,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 32px;display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:100}
+.logo{font-size:20px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .15s}
+nav a:hover{color:var(--text)}
+.spacer{flex:1}
+.pill{background:var(--grad);color:#000;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:800}
+
+/* ── PAGE ── */
+.page{max-width:1160px;margin:0 auto;padding:60px 20px}
+h1{font-size:52px;font-weight:900;line-height:1.05}
+h1 .g{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tagline{color:var(--muted);font-size:17px;margin-top:10px}
+.divider{border:none;border-top:1px solid var(--border);margin:56px 0}
+.section-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+h2{font-size:28px;font-weight:800;margin-bottom:24px}
+h3{font-size:15px;font-weight:700;margin-bottom:10px}
+
+/* ── GRID ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:720px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* ── CARD ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-g{background:#001f12;color:var(--ng);border:1px solid rgba(0,255,135,.3)}
+.badge-p{background:#1a0f2e;color:var(--np);border:1px solid rgba(180,79,255,.3)}
+.badge-b{background:#001a1f;color:var(--nb);border:1px solid rgba(0,212,255,.3)}
+.badge-k{background:#1f001a;color:var(--nk);border:1px solid rgba(255,45,155,.3)}
+.badge-gold{background:#1f1800;color:var(--gold);border:1px solid rgba(255,215,0,.3)}
+
+/* ── RULE LIST ── */
+.rule-list{list-style:none}
+.rule-list li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.rule-list li:last-child{border-bottom:none}
+.ri{width:20px;text-align:center;flex-shrink:0}
+
+/* ── TABLES ── */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+td{padding:10px 12px;border-bottom:1px solid #111120;color:var(--text)}
+td:first-child{color:var(--muted)}
+td code{background:var(--surface);padding:2px 7px;border-radius:4px;font-size:11px;color:var(--ng)}
+
+/* ── PHASES ── */
+.phase{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+.phase:last-child{border-bottom:none}
+.phase-num{width:32px;height:32px;border-radius:50%;background:var(--grad);color:#000;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--glow-g)}
+.phase-title{font-weight:700;font-size:15px;margin-bottom:3px}
+.phase-meta{font-size:12px;color:var(--muted);margin-bottom:5px}
+.phase-items{font-size:12px;color:var(--muted);list-style:none}
+.phase-items li{margin-top:3px}
+
+/* ═══════════════════════════════════════
+   SCREEN / MOCKUP FRAME
+═══════════════════════════════════════ */
+.mockup-section{margin:48px 0}
+.mockup-title{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.mockup-title::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--grad);display:inline-block;box-shadow:var(--glow-g)}
+
+/* Desktop frame */
+.desk-frame{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.frame-bar{background:#0a0a14;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot-r{background:#ff5f57}.dot-y{background:#ffbd2e}.dot-g{background:#27c93f}
+.url-bar{flex:1;background:#111120;border-radius:6px;padding:3px 12px;font-size:11px;color:var(--muted);text-align:center}
+
+/* Phone frame */
+.phone-wrap{display:flex;flex-direction:column;align-items:center}
+.phone-label{font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.phone{width:320px;background:var(--card);border:2px solid var(--border);border-radius:36px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.7),0 0 0 6px #0d0d1a}
+.phone-notch{background:#0a0a14;height:36px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border)}
+.phone-notch-bar{width:80px;height:6px;background:#222;border-radius:3px}
+.phone-body{padding:0;overflow:hidden}
+
+/* ═══════════════════════════════════════
+   DJ DESIGN TOKENS / COMPONENTS
+═══════════════════════════════════════ */
+.glow-g{box-shadow:var(--glow-g)}
+.glow-p{box-shadow:var(--glow-p)}
+.glow-b{box-shadow:var(--glow-b)}
+
+.btn{padding:11px 26px;border-radius:30px;font-weight:800;font-size:14px;border:none;cursor:pointer;transition:all .15s}
+.btn-grad{background:var(--grad);color:#000;box-shadow:var(--glow-g)}
+.btn-grad:hover{box-shadow:0 0 28px rgba(0,255,135,.6)}
+.btn-outline{background:transparent;color:var(--text);border:2px solid var(--border)}
+.btn-outline:hover{border-color:var(--ng)}
+.btn-p{background:var(--grad2);color:#fff;box-shadow:var(--glow-p)}
+
+/* fake inputs */
+.f-input{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--muted);width:100%}
+.f-input.active{border-color:var(--ng);color:var(--text);box-shadow:var(--glow-g)}
+.f-input.typed{border-color:var(--np);color:var(--text)}
+
+/* autocomplete dropdown */
+.autocomplete{background:#16162a;border:1px solid var(--np);border-top:none;border-radius:0 0 8px 8px;overflow:hidden}
+.ac-item{padding:8px 14px;font-size:12px;display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid var(--border)}
+.ac-item:last-child{border-bottom:none}
+.ac-item:hover,.ac-item.selected{background:#1e1e35}
+.ac-art{width:28px;height:28px;border-radius:4px;flex-shrink:0;object-fit:cover}
+.ac-name{font-weight:600;color:var(--text)}
+.ac-artist{color:var(--muted);font-size:11px}
+
+/* timer ring */
+.timer{width:58px;height:58px;border-radius:50%;border:3px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--ng);position:relative;box-shadow:var(--glow-g)}
+.timer::before{content:'';position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:var(--ng);border-right-color:var(--ng)}
+.timer.warn{color:var(--gold);border-top-color:var(--gold);border-right-color:var(--gold);box-shadow:0 0 18px rgba(255,215,0,.4)}
+.timer.danger{color:var(--danger);border-top-color:var(--danger);border-right-color:var(--danger);box-shadow:0 0 18px rgba(255,68,102,.4)}
+
+/* card face */
+.track-card{border-radius:10px;padding:10px;text-align:center;min-width:72px;flex-shrink:0;border:1px solid var(--border)}
+.tc-art{width:52px;height:52px;border-radius:6px;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
+.tc-art img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.tc-year{font-size:13px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tc-name{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:68px}
+.tc-hidden{background:linear-gradient(135deg,#1a003d,#003d1a);border:2px dashed var(--np);opacity:.85}
+.tc-hidden .tc-art{background:transparent}
+
+/* timeline drop zone */
+.tl-drop{width:26px;height:64px;border:2px dashed var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);flex-shrink:0;cursor:pointer}
+.tl-drop.hot{border-color:var(--ng);background:rgba(0,255,135,.08);color:var(--ng);box-shadow:var(--glow-g)}
+.tl-drop.steal{border-color:var(--gold);background:rgba(255,215,0,.06);color:var(--gold)}
+
+/* timeline row (centered) */
+.tl-row{display:flex;align-items:center;gap:5px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;padding:12px 16px}
+.tl-row::-webkit-scrollbar{height:4px}
+.tl-row::-webkit-scrollbar-track{background:var(--surface)}
+.tl-row::-webkit-scrollbar-thumb{background:var(--np);border-radius:2px}
+
+/* player chip */
+.p-chip{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;font-size:12px}
+.p-chip .av{width:36px;height:36px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.p-chip.host{border-color:var(--ng);box-shadow:var(--glow-g)}
+.p-chip.empty{opacity:.3;border-style:dashed}
+
+/* setting row */
+.s-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:13px}
+.s-label{color:var(--muted);white-space:nowrap;width:90px;font-size:12px}
+.s-slider{flex:1;height:4px;background:var(--border);border-radius:2px;position:relative}
+.s-fill{height:100%;background:var(--grad);border-radius:2px}
+.s-thumb{width:12px;height:12px;border-radius:50%;background:#fff;position:absolute;top:-4px;box-shadow:var(--glow-g)}
+.s-val{font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;min-width:30px;text-align:right}
+
+/* mode toggle */
+.tog{display:flex;background:var(--surface);border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.tog-opt{flex:1;padding:7px 10px;font-size:11px;font-weight:700;text-align:center;color:var(--muted);cursor:pointer}
+.tog-opt.on-g{background:var(--grad);color:#000}
+.tog-opt.on-p{background:var(--grad2);color:#fff}
+
+/* progress bar */
+.prog-bar{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-top:4px}
+.prog-fill{height:100%;background:var(--grad);border-radius:3px;box-shadow:var(--glow-g)}
+
+/* opponent mini card */
+.opp-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:11px;margin-bottom:8px}
+.opp-name{font-weight:700;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.opp-tiles{display:flex;gap:3px;flex-wrap:wrap}
+.opp-tile{width:14px;height:20px;background:var(--border);border-radius:2px}
+.opp-tile.w{background:var(--ng);box-shadow:0 0 4px rgba(0,255,135,.4)}
+.opp-tile.wp{background:var(--np);box-shadow:0 0 4px rgba(180,79,255,.4)}
+.tokens{font-size:10px;color:var(--gold);margin-top:4px;display:flex;align-items:center;gap:3px}
+
+/* album art "reveal" indicator */
+.art-reveal{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:8px;padding:8px 12px;font-size:12px;border:1px solid rgba(0,212,255,.3)}
+.art-before{width:36px;height:36px;border-radius:5px;background:linear-gradient(135deg,#1a003d,#003d1a);display:flex;align-items:center;justify-content:center;font-size:16px}
+.art-arrow{color:var(--nb);font-size:16px}
+.art-after{width:36px;height:36px;border-radius:5px;overflow:hidden}
+.art-after-img{width:100%;height:100%;background:linear-gradient(135deg,#ff2d9b,#b44fff);display:flex;align-items:center;justify-content:center;font-size:14px}
+
+/* checklist */
+.checklist{list-style:none}
+.checklist li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.checklist li::before{content:'☐';color:var(--border);flex-shrink:0}
+
+/* race mode leaderboard */
+.race-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);font-size:13px}
+.race-row:last-child{border-bottom:none}
+.race-row.winning{background:rgba(0,255,135,.05);border-left:3px solid var(--ng)}
+.race-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.race-name{font-weight:700;flex:1}
+.guess-chips{display:flex;gap:5px}
+.gc{padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700}
+.gc-ok{background:rgba(0,255,135,.15);color:var(--ng);border:1px solid rgba(0,255,135,.3)}
+.gc-no{background:var(--surface);color:var(--muted)}
+.gc-type{background:rgba(180,79,255,.15);color:var(--np);border:1px solid rgba(180,79,255,.3)}
+
+/* dj decoration */
+.dj-bg{background:radial-gradient(ellipse at 50% 0%,rgba(0,212,255,.06) 0%,transparent 70%),radial-gradient(ellipse at 80% 60%,rgba(180,79,255,.05) 0%,transparent 60%);padding:40px 0}
+
+/* event ref */
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.ev-grid{grid-template-columns:1fr}}
+.ev-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px}
+.ev-item:last-child{border-bottom:none}
+.ev-name{font-family:monospace;color:var(--ng);font-size:11px;flex-shrink:0;min-width:130px}
+.ev-desc{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">BeatSpot</div>
+  <div class="spacer"></div>
+  <a href="#rules">Rules</a>
+  <a href="#settings">Settings</a>
+  <a href="#screens">Screens</a>
+  <a href="#mobile">Mobile</a>
+  <a href="#arch">Architecture</a>
+  <a href="#phases">Phases</a>
+  <span style="width:12px"></span>
+  <span class="pill">Design Plan v2</span>
+</nav>
+
+<div class="page">
+
+<!-- ── HERO ── -->
+<section class="dj-bg" style="margin:-60px -20px 0;padding:80px 20px 60px">
+  <div style="max-width:1160px;margin:0 auto">
+    <div class="section-label">Game Design Plan — v2</div>
+    <h1>Spot<span class="g">Beat</span></h1>
+    <p class="tagline">Multiplayer Spotify timeline game. Guess the year, steal the card, drop the beat.</p>
+    <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap">
+      <span class="badge badge-g">DJ Vibe UI</span>
+      <span class="badge badge-p">Mobile-First</span>
+      <span class="badge badge-b">Autocomplete</span>
+      <span class="badge badge-k">Token Steal Race Mode</span>
+      <span class="badge badge-gold">Album Art Reveal</span>
+    </div>
+  </div>
+</section>
+
+<div style="height:56px"></div>
+
+<!-- ── RULES ── -->
+<section id="rules">
+  <div class="section-label">How to Play</div>
+  <h2>Game Rules</h2>
+  <div class="grid-2">
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="margin-bottom:12px">🎯 Core Loop</h3>
+        <ul class="rule-list">
+          <li><span class="ri">🏠</span><div><strong>Host creates a room</strong> — gets a 4-letter code (e.g. BEAT). Others join with that code.</div></li>
+          <li><span class="ri">🎵</span><div><strong>Paste a Spotify playlist URL</strong> — tracks load automatically. Song names and artists are stored for autocomplete during guessing.</div></li>
+          <li><span class="ri">🃏</span><div><strong>Starting card dealt</strong> — each player gets one face-up card: album art, title, artist, and year all visible.</div></li>
+          <li><span class="ri">🔄</span><div><strong>Each turn</strong> — active player gets a hidden card. Press Play to hear it via Spotify.</div></li>
+          <li><span class="ri">⏱️</span><div><strong>X seconds</strong> (default 30s) to guess name + artist and place the card on your timeline.</div></li>
+          <li><span class="ri">📅</span><div><strong>Timeline = chronological order by release year.</strong> Place the card in the correct position relative to your other cards.</div></li>
+          <li><span class="ri">🖼️</span><div><strong>Album art loads from Spotify</strong> once a card is correctly guessed or placed — revealed like a scratch card.</div></li>
+          <li><span class="ri">🏆</span><div><strong>Win condition</strong> — first player to collect Y cards (default 10) wins.</div></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="margin-bottom:12px"><span style="color:var(--gold)">🪙</span> Token System</h3>
+        <ul class="rule-list">
+          <li><span class="ri">✅</span><div>Tokens are earned by correct guesses. The <strong>Token Award Mode</strong> (set in lobby) controls how:</div></li>
+          <li><span class="ri" style="color:var(--ng)">A</span><div><strong>Per-Field:</strong> 1 token for guessing the song name correctly + 1 token for guessing the artist correctly (up to 2 per turn)</div></li>
+          <li><span class="ri" style="color:var(--np)">B</span><div><strong>Both-Correct:</strong> only earn 1 token if you guess both the song name AND artist correctly</div></li>
+          <li><span class="ri">💥</span><div>Token use depends on <strong>Game Mode</strong> (see settings)</div></li>
+          <li><span class="ri">🗑️</span><div>Token is always discarded after use, win or lose</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px">🎮 Game Modes</h3>
+        <ul class="rule-list">
+          <li><span class="ri">🔪</span><div><strong>Steal Mode:</strong> spend a token to place it on another player's timeline while they guess. If it lands in the right year gap → you steal their card.</div></li>
+          <li><span class="ri">💡</span><div><strong>Own Mode:</strong> spend a token to add an extra placement attempt on your own timeline.</div></li>
+          <li><span class="ri">🏎️</span><div><strong>Token Steal Race:</strong> when a card plays, ALL players race to type the song + artist. First to get both right steals the card and adds it to their timeline. No placement needed — pure speed.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── SETTINGS ── -->
+<section id="settings">
+  <div class="section-label">Configuration</div>
+  <h2>Lobby Settings</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Guess Time (X)</div>
+      <div class="s-row" style="margin-bottom:8px">
+        <div class="s-slider"><div class="s-fill" style="width:50%"></div><div class="s-thumb" style="left:calc(50% - 6px)"></div></div>
+        <span class="s-val">30s</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted)">Range: 10s – 90s. Time the active player has to guess + place their card.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Win Count (Y)</div>
+      <div class="s-row" style="margin-bottom:8px">
+        <div class="s-slider"><div class="s-fill" style="width:44%"></div><div class="s-thumb" style="left:calc(44% - 6px)"></div></div>
+        <span class="s-val">10</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted)">Range: 5 – 20. First to collect this many cards on their timeline wins.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Token Award Mode</div>
+      <div class="tog" style="margin-bottom:8px">
+        <div class="tog-opt on-g">Per Field</div>
+        <div class="tog-opt">Both Correct</div>
+      </div>
+      <div style="font-size:11px;color:var(--muted)"><strong style="color:var(--ng)">Per Field:</strong> 1 token per correct field (max 2). <strong style="color:var(--text)">Both Correct:</strong> only 1 token if you nail both.</div>
+    </div>
+    <div class="card" style="grid-column:span 3">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Game Mode</div>
+      <div style="display:flex;gap:0;background:var(--surface);border-radius:10px;overflow:hidden;border:1px solid var(--border)">
+        <div style="flex:1;padding:12px 16px;background:var(--grad);color:#000">
+          <div style="font-weight:800;font-size:13px">🔪 Steal Mode</div>
+          <div style="font-size:11px;opacity:.7;margin-top:2px">Use tokens on other players' timelines to steal cards. Turn-based.</div>
+        </div>
+        <div style="flex:1;padding:12px 16px;border-right:1px solid var(--border)">
+          <div style="font-weight:800;font-size:13px">💡 Own Mode</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Use tokens on your own timeline for extra placement guesses. Turn-based.</div>
+        </div>
+        <div style="flex:1;padding:12px 16px">
+          <div style="font-weight:800;font-size:13px" style="color:var(--nk)">🏎️ Token Steal Race</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Every player races to guess song + artist first. First correct = steal the card.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── DESKTOP SCREENS ── -->
+<section id="screens">
+  <div class="section-label">UI Mockups — Desktop</div>
+  <h2>Screen Designs</h2>
+
+  <!-- 1. Home -->
+  <div class="mockup-section">
+    <div class="mockup-title">Screen 1 — Home / Landing</div>
+    <div class="desk-frame">
+      <div class="frame-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="url-bar">spotbeat.app</div></div>
+      <div style="min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:48px;background:radial-gradient(ellipse at 50% 0%,rgba(0,212,255,.07),transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(180,79,255,.06),transparent 60%)">
+        <div style="font-size:48px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2px">BeatSpot</div>
+        <div style="color:var(--muted);font-size:14px">The Spotify timeline guessing game — for groups</div>
+        <div style="display:flex;gap:12px">
+          <button class="btn btn-grad">+ Create Room</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;width:300px">
+          <div style="flex:1;height:1px;background:var(--border)"></div>or join<div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div class="f-input active" style="width:140px;text-align:center;font-size:18px;font-weight:900;letter-spacing:4px;color:var(--ng)">BEAT</div>
+          <button class="btn btn-outline">Join →</button>
+        </div>
+        <div style="font-size:11px;color:var(--muted);opacity:.6">⚠ Spotify Premium required for audio playback</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Lobby -->
+  <div class="mockup-section">
+    <div class="mockup-title">Screen 2 — Room Lobby</div>
+    <div class="desk-frame">
+      <div class="frame-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="url-bar">spotbeat.app/room/BEAT</div></div>
+      <div style="display:grid;grid-template-columns:1fr 260px;min-height:440px">
+        <!-- main -->
+        <div style="padding:24px;border-right:1px solid var(--border)">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:2px">Room</div>
+          <div style="font-size:32px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:5px;margin-bottom:20px">BEAT</div>
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Players (3/6)</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px">
+            <div class="p-chip host"><div class="av" style="background:#001f12">🎧</div><div style="font-size:11px;font-weight:700">Itay</div><span class="badge badge-g" style="margin-top:3px;font-size:9px">Host</span></div>
+            <div class="p-chip"><div class="av" style="background:#1a003d">🎤</div><div style="font-size:11px;font-weight:700">Maya</div></div>
+            <div class="p-chip"><div class="av" style="background:#1f001a">🎸</div><div style="font-size:11px;font-weight:700">Dan</div></div>
+            <div class="p-chip empty"><div class="av" style="background:var(--surface)">+</div><div style="font-size:10px">Waiting…</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Spotify Playlist</div>
+          <div class="f-input active" style="margin-bottom:6px;font-family:monospace;font-size:11px;color:var(--ng)">https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M</div>
+          <div style="font-size:12px;color:var(--nb);display:flex;align-items:center;gap:6px">
+            <span>✓</span> 50 tracks loaded · "Today's Top Hits"
+            <span class="badge badge-b" style="margin-left:4px">autocomplete ready</span>
+          </div>
+          <div style="margin-top:10px;padding:10px 14px;background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.2);border-radius:8px;font-size:12px;color:var(--muted);line-height:1.6">
+            <strong style="color:var(--nb)">Where does autocomplete data come from?</strong><br>
+            Autocomplete queries the <strong style="color:var(--text)">Spotify Search API</strong> (<code style="background:var(--surface);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--ng)">GET /v1/search</code>) in real time using the player's existing auth token — searching the <em>entire Spotify catalog</em>, not just the loaded playlist. This keeps the game hard: you must actually recognise the song to know what to type, rather than browsing a short list.<br><br>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:4px">
+              <div style="flex:1;min-width:180px">
+                <div style="color:var(--text);font-weight:700;margin-bottom:3px">Song name field</div>
+                <code style="background:var(--surface);padding:2px 6px;border-radius:3px;font-size:11px;color:var(--ng)">type=track</code> → returns track names only
+              </div>
+              <div style="flex:1;min-width:180px">
+                <div style="color:var(--text);font-weight:700;margin-bottom:3px">Artist field</div>
+                <code style="background:var(--surface);padding:2px 6px;border-radius:3px;font-size:11px;color:var(--ng)">type=artist</code> → returns artist names only
+              </div>
+            </div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,212,255,.15)">
+              Requests are <strong style="color:var(--text)">debounced 300 ms</strong> to stay within Spotify's rate limits. Year and any other metadata are stripped before displaying — only the bare name is shown. If the token expires or the request fails, the field falls back silently to a plain text input.
+            </div>
+          </div>
+        </div>
+        <!-- sidebar -->
+        <div style="padding:20px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:16px">Game Settings</div>
+          <div class="s-row"><span class="s-label">Guess time</span><div class="s-slider"><div class="s-fill" style="width:50%"></div><div class="s-thumb" style="left:calc(50% - 6px)"></div></div><span class="s-val">30s</span></div>
+          <div class="s-row"><span class="s-label">Win at</span><div class="s-slider"><div class="s-fill" style="width:44%"></div><div class="s-thumb" style="left:calc(44% - 6px)"></div></div><span class="s-val">10</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:5px">Token Award</div>
+          <div class="tog" style="margin-bottom:14px"><div class="tog-opt on-g">Per Field</div><div class="tog-opt">Both</div></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:5px">Game Mode</div>
+          <div class="tog" style="margin-bottom:20px"><div class="tog-opt on-p">Steal</div><div class="tog-opt">Own</div><div class="tog-opt">Race</div></div>
+          <button style="width:100%;background:var(--grad);color:#000;border:none;padding:14px;border-radius:30px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:var(--glow-g)">Start Game →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Game — your turn with autocomplete -->
+  <div class="mockup-section">
+    <div class="mockup-title">Screen 3 — Game Board (Your Turn) · Autocomplete + Album Art Reveal</div>
+    <div class="desk-frame">
+      <div class="frame-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="url-bar">spotbeat.app/room/BEAT/game</div></div>
+      <div style="display:grid;grid-template-columns:150px 1fr 150px;min-height:520px">
+        <!-- left -->
+        <div style="background:#0a0a14;padding:14px;border-right:1px solid var(--border)">
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Players</div>
+          <div class="opp-card"><div class="opp-name">Maya <span style="color:var(--np)">🪙×2</span></div><div class="opp-tiles"><div class="opp-tile w"></div><div class="opp-tile w"></div><div class="opp-tile w"></div><div class="opp-tile"></div></div></div>
+          <div class="opp-card"><div class="opp-name">Dan <span style="color:var(--muted)">🪙×0</span></div><div class="opp-tiles"><div class="opp-tile wp"></div><div class="opp-tile wp"></div><div class="opp-tile"></div></div></div>
+        </div>
+        <!-- center -->
+        <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="background:var(--grad);color:#000;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:800;box-shadow:var(--glow-g)">⚡ Your Turn</span>
+              <span style="font-size:12px;color:var(--muted)">Round 4 · 3 cards won</span>
+            </div>
+            <div class="timer">22</div>
+          </div>
+          <!-- active card -->
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center">
+            <div style="width:80px;height:80px;border-radius:10px;background:linear-gradient(135deg,#1a003d,#003d1a);border:2px dashed var(--np);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:var(--glow-p)">🎵</div>
+            <div style="flex:1">
+              <div style="font-size:16px;font-weight:700;color:#555">Hidden Track</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">Press Play to reveal the audio</div>
+              <div class="art-reveal" style="margin-top:8px">
+                <div class="art-before">🎵</div>
+                <div class="art-arrow">→</div>
+                <div class="art-after"><div class="art-after-img">🎶</div></div>
+                <div style="font-size:11px;color:var(--muted)">Album art loads from Spotify after correct guess</div>
+              </div>
+            </div>
+            <button style="width:58px;height:58px;border-radius:50%;background:var(--grad);border:none;font-size:22px;cursor:pointer;box-shadow:var(--glow-g)">▶</button>
+          </div>
+          <!-- guess panel with autocomplete -->
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:flex-start">
+            <div>
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Song Name</div>
+              <div class="f-input typed" style="border-radius:8px 8px 0 0;border-bottom:none">Shake It</div>
+              <div class="autocomplete">
+                <div class="ac-item selected">
+                  <div class="ac-art" style="background:linear-gradient(135deg,#ff2d9b,#b44fff)">🎵</div>
+                  <div><div class="ac-name">Shake It Off</div></div>
+                </div>
+                <div class="ac-item">
+                  <div class="ac-art" style="background:linear-gradient(135deg,#00d4ff,#00ff87)">🎶</div>
+                  <div><div class="ac-name">Shake It</div></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Artist</div>
+              <div class="f-input typed" style="border-radius:8px 8px 0 0;border-bottom:none">Taylor S</div>
+              <div class="autocomplete">
+                <div class="ac-item selected"><div class="ac-art" style="background:linear-gradient(135deg,#ff2d9b,#b44fff)">🎤</div><div><div class="ac-name">Taylor Swift</div></div></div>
+                <div class="ac-item"><div class="ac-art" style="background:linear-gradient(135deg,#b44fff,#00d4ff)">🎤</div><div><div class="ac-name">Taylor Hawkins</div></div></div>
+              </div>
+            </div>
+            <div style="padding-top:18px">
+              <button style="background:var(--nb);color:#000;border:none;padding:10px 18px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:var(--glow-b)">Submit</button>
+            </div>
+          </div>
+          <!-- timeline (centered) -->
+          <div>
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;text-align:center">Your Timeline — place between the right years</div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+              <div class="tl-row">
+                <div class="tl-drop">←</div>
+                <div class="track-card">
+                  <div class="tc-art" style="background:linear-gradient(135deg,#1a3d28,#0d1f15)">🎶</div>
+                  <div class="tc-year">1971</div><div class="tc-name">Imagine</div>
+                </div>
+                <div class="tl-drop hot">+</div>
+                <div class="track-card">
+                  <div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#ff2d9b,#b44fff);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px">🎤</div></div>
+                  <div class="tc-year">1989</div><div class="tc-name">Like a Prayer</div>
+                </div>
+                <div class="tl-drop">+</div>
+                <div class="track-card">
+                  <div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#00d4ff,#b44fff);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px">💿</div></div>
+                  <div class="tc-year">2008</div><div class="tc-name">Viva la Vida</div>
+                </div>
+                <div class="tl-drop">→</div>
+                <div class="track-card tc-hidden"><div class="tc-art" style="font-size:24px">?</div><div style="font-size:9px;color:var(--np)">Place here?</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- right -->
+        <div style="background:#0a0a14;padding:14px;border-left:1px solid var(--border)">
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">You</div>
+          <div class="opp-card" style="border-color:var(--ng);box-shadow:var(--glow-g)">
+            <div class="opp-name" style="color:var(--ng)">Itay ✦</div>
+            <div class="opp-tiles">
+              <div class="opp-tile w"></div><div class="opp-tile w"></div><div class="opp-tile w"></div><div class="opp-tile w"></div>
+            </div>
+            <div class="tokens">🪙 1 token</div>
+          </div>
+          <div style="font-size:10px;color:var(--muted);margin-top:14px;margin-bottom:6px">To win</div>
+          <div class="prog-bar"><div class="prog-fill" style="width:40%"></div></div>
+          <div style="font-size:10px;color:var(--muted);margin-top:4px">4 / 10 cards</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Watch mode -->
+  <div class="mockup-section">
+    <div class="mockup-title">Screen 4 — Watch Mode (Other Player's Turn) · Token Steal Prompt</div>
+    <div class="desk-frame">
+      <div class="frame-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="url-bar">spotbeat.app/room/BEAT/game</div></div>
+      <div style="background:rgba(0,212,255,.04);border-bottom:1px solid rgba(0,212,255,.15);padding:8px 20px;text-align:center;font-size:13px;color:var(--nb);font-weight:700">👀 Maya's turn — 18 seconds remaining</div>
+      <div style="display:grid;grid-template-columns:150px 1fr 150px;min-height:460px">
+        <div style="background:#0a0a14;padding:14px;border-right:1px solid var(--border)">
+          <div class="opp-card" style="border-color:var(--nb);box-shadow:var(--glow-b)"><div class="opp-name" style="color:var(--nb)">Maya ⚡</div><div class="opp-tiles"><div class="opp-tile w"></div><div class="opp-tile w"></div><div class="opp-tile w"></div><div class="opp-tile"></div></div><div class="tokens">🪙 2</div></div>
+          <div class="opp-card"><div class="opp-name">Dan</div><div class="opp-tiles"><div class="opp-tile wp"></div><div class="opp-tile wp"></div></div><div class="tokens">🪙 0</div></div>
+        </div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:14px;font-weight:700">Maya is guessing…</span>
+            <div class="timer warn">18</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center;opacity:.5">
+            <div style="width:80px;height:80px;border-radius:10px;background:linear-gradient(135deg,#1a003d,#003d1a);border:2px dashed var(--np);display:flex;align-items:center;justify-content:center;font-size:30px">🎵</div>
+            <div><div style="font-size:15px;font-weight:700;color:#555">Hidden Track</div><div style="font-size:12px;color:var(--muted)">🎵 Playing now…</div></div>
+          </div>
+          <!-- steal prompt -->
+          <div style="background:rgba(255,215,0,.05);border:1px solid rgba(255,215,0,.3);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px">
+            <span style="font-size:28px">🪙</span>
+            <div style="flex:1">
+              <div style="font-weight:800;margin-bottom:2px">You have 1 token</div>
+              <div style="font-size:12px;color:var(--muted)">Place it anywhere on Maya's timeline to attempt a steal →</div>
+            </div>
+            <button class="btn btn-grad" style="padding:9px 18px;font-size:12px">Use Token</button>
+          </div>
+          <!-- maya's timeline (read only) -->
+          <div>
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;text-align:center">Maya's Timeline</div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px">
+              <div class="tl-row" style="opacity:.7">
+                <div class="track-card"><div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#3d1a00,#1f0d00);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px">🥁</div></div><div class="tc-year">1982</div><div class="tc-name">Africa</div></div>
+                <div style="width:6px"></div>
+                <div class="track-card"><div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#ff2d9b55,#b44fff55);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px">🎤</div></div><div class="tc-year">1999</div><div class="tc-name">Baby One More</div></div>
+                <div style="width:6px"></div>
+                <div class="track-card"><div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#00d4ff44,#b44fff44);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px">💿</div></div><div class="tc-year">2015</div><div class="tc-name">Uptown Funk</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#0a0a14;padding:14px;border-left:1px solid var(--border)">
+          <div class="opp-card" style="border-color:var(--ng)"><div class="opp-name" style="color:var(--ng)">Itay</div><div class="opp-tiles"><div class="opp-tile w"></div><div class="opp-tile w"></div><div class="opp-tile w"></div><div class="opp-tile w"></div></div><div class="tokens">🪙 1</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Token Steal Race Mode -->
+  <div class="mockup-section">
+    <div class="mockup-title">Screen 5 — 🏎️ Token Steal Race Mode (All Players Compete)</div>
+    <div class="desk-frame">
+      <div class="frame-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="url-bar">spotbeat.app/room/BEAT/game · Race Mode</div></div>
+      <div style="background:linear-gradient(135deg,rgba(180,79,255,.06),rgba(255,45,155,.04));border-bottom:1px solid rgba(180,79,255,.2);padding:10px 20px;text-align:center;font-size:14px;font-weight:800;background-clip:text;display:flex;align-items:center;justify-content:center;gap:10px">
+        <span style="color:var(--np)">🏎️ RACE MODE</span>
+        <span style="color:var(--muted);font-size:12px;font-weight:400">First to guess song + artist steals the card!</span>
+        <div class="timer danger" style="width:44px;height:44px;font-size:15px">24</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;min-height:440px;gap:0">
+        <!-- left: card + guess -->
+        <div style="padding:20px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:14px">
+          <div style="background:var(--surface);border:1px solid rgba(180,79,255,.3);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:var(--glow-p)">
+            <div style="width:80px;height:80px;border-radius:10px;background:linear-gradient(135deg,#1a003d,#003d1a);border:2px dashed var(--np);display:flex;align-items:center;justify-content:center;font-size:30px">🎵</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--np)">🔊 Playing now…</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px">Type your guess below — first correct wins!</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Song Name</div>
+            <div class="f-input typed" style="border-radius:8px 8px 0 0;border-bottom:none">Blinding Li</div>
+            <div class="autocomplete">
+              <div class="ac-item selected"><div class="ac-art" style="background:linear-gradient(135deg,#ff2d9b,#b44fff)">🎵</div><div><div class="ac-name">Blinding Lights</div></div></div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Artist</div>
+            <div class="f-input typed" style="border-radius:8px 8px 0 0;border-bottom:none">The Wee…</div>
+            <div class="autocomplete">
+              <div class="ac-item selected"><div class="ac-art" style="background:linear-gradient(135deg,#b44fff,#ff2d9b)">🎤</div><div><div class="ac-name">The Weeknd</div></div></div>
+            </div>
+          </div>
+          <button class="btn btn-p" style="align-self:flex-start">Submit Guess →</button>
+        </div>
+        <!-- right: live leaderboard -->
+        <div style="padding:20px">
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Live Guesses</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+            <div class="race-row winning">
+              <div class="race-av" style="background:#001f12">🎧</div>
+              <div class="race-name" style="color:var(--ng)">Itay <span style="font-size:10px;color:var(--muted)">(you)</span></div>
+              <div class="guess-chips"><span class="gc gc-type">typing…</span></div>
+            </div>
+            <div class="race-row">
+              <div class="race-av" style="background:#1a003d">🎤</div>
+              <div class="race-name">Maya</div>
+              <div class="guess-chips"><span class="gc gc-ok">Song ✓</span><span class="gc gc-no">Artist ?</span></div>
+            </div>
+            <div class="race-row">
+              <div class="race-av" style="background:#1f001a">🎸</div>
+              <div class="race-name">Dan</div>
+              <div class="guess-chips"><span class="gc gc-no">Song ?</span><span class="gc gc-no">Artist ?</span></div>
+            </div>
+          </div>
+          <div style="margin-top:14px;padding:12px;background:rgba(180,79,255,.06);border:1px solid rgba(180,79,255,.2);border-radius:10px;font-size:12px;color:var(--muted)">
+            <strong style="color:var(--np)">How Race Mode works:</strong><br>
+            The card plays for all players at once. First player to correctly submit <strong style="color:var(--text)">both</strong> song name and artist steals the card and places it on their own timeline. If nobody guesses correctly before time runs out, the card is discarded.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Steal Modal -->
+  <div class="mockup-section">
+    <div class="mockup-title">Screen 6 — Token Steal Overlay (Steal Mode)</div>
+    <div class="desk-frame">
+      <div class="frame-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="url-bar">spotbeat.app/room/BEAT/game</div></div>
+      <div style="background:rgba(0,0,0,.85);padding:28px;min-height:380px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:18px;font-weight:800">🪙 Place your steal token on Maya's timeline</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px">Pick a gap. Token is discarded either way.</div>
+          </div>
+          <button style="width:28px;height:28px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:14px;cursor:pointer">✕</button>
+        </div>
+        <div style="background:var(--card);border-radius:12px;overflow:hidden">
+          <div class="tl-row" style="padding:20px 16px">
+            <div class="tl-drop steal">+</div>
+            <div class="track-card"><div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#3d1a00,#1f0d00);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px">🥁</div></div><div class="tc-year">1982</div><div class="tc-name">Africa</div></div>
+            <div class="tl-drop" style="border-color:#444;opacity:.4;cursor:not-allowed">✕</div>
+            <div class="track-card"><div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#ff2d9b55,#b44fff55);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px">🎤</div></div><div class="tc-year">1999</div><div class="tc-name">Baby One More</div></div>
+            <div class="tl-drop" style="border-color:var(--danger);opacity:.4;cursor:not-allowed" title="Maya placed here">🚫</div>
+            <div class="track-card"><div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#00d4ff44,#b44fff44);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px">💿</div></div><div class="tc-year">2015</div><div class="tc-name">Uptown Funk</div></div>
+            <div class="tl-drop steal">+</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:20px;font-size:12px;color:var(--muted)">
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:10px;height:10px;border:2px solid var(--gold);border-radius:2px"></div> Available</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:10px;height:10px;background:var(--danger);border-radius:2px;opacity:.5"></div> Maya's guess (blocked)</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:10px;height:10px;background:#444;border-radius:2px"></div> Token taken</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Game Over -->
+  <div class="mockup-section">
+    <div class="mockup-title">Screen 7 — Game Over</div>
+    <div class="desk-frame">
+      <div class="frame-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="url-bar">spotbeat.app/room/BEAT/game-over</div></div>
+      <div style="padding:40px;text-align:center;min-height:420px;display:flex;flex-direction:column;align-items:center;gap:18px;background:radial-gradient(ellipse at 50% 0%,rgba(0,255,135,.08),transparent 60%)">
+        <div style="font-size:64px">🏆</div>
+        <div style="font-size:36px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Maya Wins!</div>
+        <div style="font-size:13px;color:var(--muted)">First to 10 cards · 14 rounds played</div>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <div style="background:var(--card);border:2px solid var(--ng);border-radius:12px;padding:14px;min-width:130px;box-shadow:var(--glow-g)">
+            <div style="font-size:13px;font-weight:800;margin-bottom:4px;display:flex;justify-content:space-between">Maya <span style="font-size:22px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">10</span></div>
+            <div style="display:flex;gap:3px;flex-wrap:wrap">
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px;box-shadow:0 0 4px rgba(0,255,135,.4)"></div>
+            </div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;min-width:130px">
+            <div style="font-size:13px;font-weight:800;margin-bottom:4px;display:flex;justify-content:space-between">Itay <span style="font-size:20px;font-weight:900;color:var(--nb)">7</span></div>
+            <div style="display:flex;gap:3px;flex-wrap:wrap">
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--ng);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:#333;border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:#333;border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:#333;border-radius:2px"></div>
+            </div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;min-width:130px">
+            <div style="font-size:13px;font-weight:800;margin-bottom:4px;display:flex;justify-content:space-between">Dan <span style="font-size:20px;font-weight:900;color:var(--np)">5</span></div>
+            <div style="display:flex;gap:3px;flex-wrap:wrap">
+              <div style="width:16px;height:22px;background:var(--np);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--np);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--np);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--np);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:var(--np);border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:#333;border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:#333;border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:#333;border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:#333;border-radius:2px"></div>
+              <div style="width:16px;height:22px;background:#333;border-radius:2px"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px">
+          <button class="btn btn-grad">Play Again</button>
+          <button class="btn btn-outline">New Room</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── MOBILE SCREENS ── -->
+<section id="mobile">
+  <div class="section-label">UI Mockups — Mobile</div>
+  <h2>Mobile Views</h2>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:32px">The app is mobile-first. On small screens, the layout stacks vertically with a bottom action bar. Opponent timelines slide in as a panel.</p>
+
+  <div style="display:flex;gap:28px;flex-wrap:wrap;justify-content:center">
+
+    <!-- Phone 1: Home -->
+    <div class="phone-wrap">
+      <div class="phone-label">Home</div>
+      <div class="phone">
+        <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+        <div class="phone-body" style="padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:580px;background:radial-gradient(ellipse at 50% 0%,rgba(0,212,255,.08),transparent 50%)">
+          <div style="font-size:36px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px">BeatSpot</div>
+          <div style="font-size:12px;color:var(--muted);text-align:center">Spotify timeline guessing game</div>
+          <button class="btn btn-grad" style="width:100%;justify-content:center;text-align:center;margin-top:8px">+ Create Room</button>
+          <div style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;width:100%"><div style="flex:1;height:1px;background:var(--border)"></div>or<div style="flex:1;height:1px;background:var(--border)"></div></div>
+          <div class="f-input active" style="text-align:center;font-size:22px;font-weight:900;letter-spacing:5px;color:var(--ng)">BEAT</div>
+          <button class="btn btn-outline" style="width:100%;text-align:center">Join Room →</button>
+          <div style="font-size:10px;color:#444;text-align:center;margin-top:auto">⚠ Spotify Premium required</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 2: Your Turn -->
+    <div class="phone-wrap">
+      <div class="phone-label">Your Turn</div>
+      <div class="phone">
+        <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+        <div class="phone-body" style="min-height:580px;display:flex;flex-direction:column">
+          <!-- top bar -->
+          <div style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:#0a0a14">
+            <span style="background:var(--grad);color:#000;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800">⚡ Your Turn</span>
+            <div class="timer" style="width:42px;height:42px;font-size:15px">22</div>
+          </div>
+          <!-- card + play -->
+          <div style="padding:14px;display:flex;gap:12px;align-items:center;background:var(--surface);border-bottom:1px solid var(--border)">
+            <div style="width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,#1a003d,#003d1a);border:2px dashed var(--np);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🎵</div>
+            <div style="flex:1;font-size:12px;color:var(--muted)">Hidden track — press play</div>
+            <button style="width:48px;height:48px;border-radius:50%;background:var(--grad);border:none;font-size:18px;cursor:pointer;box-shadow:var(--glow-g);flex-shrink:0">▶</button>
+          </div>
+          <!-- guess fields -->
+          <div style="padding:12px;display:flex;flex-direction:column;gap:8px">
+            <div>
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Song Name</div>
+              <div class="f-input typed" style="border-radius:8px 8px 0 0;border-bottom:none;font-size:13px">Shake It</div>
+              <div class="autocomplete">
+                <div class="ac-item selected"><div class="ac-art" style="background:linear-gradient(135deg,#ff2d9b,#b44fff)">🎵</div><div><div class="ac-name" style="font-size:12px">Shake It Off</div></div></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Artist</div>
+              <div class="f-input typed" style="border-radius:8px 8px 0 0;border-bottom:none;font-size:13px">Taylor S</div>
+              <div class="autocomplete">
+                <div class="ac-item selected"><div class="ac-art" style="background:linear-gradient(135deg,#ff2d9b,#b44fff)">🎤</div><div><div class="ac-name" style="font-size:12px">Taylor Swift</div></div></div>
+              </div>
+            </div>
+            <button class="btn btn-grad" style="width:100%;text-align:center;font-size:13px;padding:10px">Submit Guess</button>
+          </div>
+          <!-- timeline (centered, horizontal scroll) -->
+          <div style="border-top:1px solid var(--border);padding:10px 0;flex:1">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;text-align:center;margin-bottom:6px">Your Timeline</div>
+            <div class="tl-row" style="padding:8px 12px">
+              <div class="tl-drop">←</div>
+              <div class="track-card" style="min-width:60px"><div class="tc-art" style="width:44px;height:44px;margin:0 auto 4px"><div style="width:44px;height:44px;background:linear-gradient(135deg,#1a3d28,#0d1f15);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:16px">🎶</div></div><div class="tc-year" style="font-size:12px">1971</div><div class="tc-name" style="font-size:8px">Imagine</div></div>
+              <div class="tl-drop hot">+</div>
+              <div class="track-card" style="min-width:60px"><div class="tc-art" style="width:44px;height:44px;margin:0 auto 4px"><div style="width:44px;height:44px;background:linear-gradient(135deg,#ff2d9b,#b44fff);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:16px">🎤</div></div><div class="tc-year" style="font-size:12px">2008</div><div class="tc-name" style="font-size:8px">Viva la Vida</div></div>
+              <div class="tl-drop">→</div>
+              <div class="track-card tc-hidden" style="min-width:60px"><div class="tc-art" style="width:44px;height:44px;margin:0 auto 4px;font-size:20px">?</div><div style="font-size:8px;color:var(--np)">Place?</div></div>
+            </div>
+          </div>
+          <!-- bottom: opponent peek button -->
+          <div style="padding:10px 14px;border-top:1px solid var(--border);background:#0a0a14;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;color:var(--muted)">🪙 1 token</span>
+            <button style="background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:20px;padding:6px 14px;font-size:11px;font-weight:700">Players ▸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 3: Race Mode -->
+    <div class="phone-wrap">
+      <div class="phone-label">Race Mode</div>
+      <div class="phone">
+        <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+        <div class="phone-body" style="min-height:580px;display:flex;flex-direction:column">
+          <div style="padding:10px 14px;background:rgba(180,79,255,.1);border-bottom:1px solid rgba(180,79,255,.2);display:flex;justify-content:space-between;align-items:center">
+            <span style="color:var(--np);font-size:12px;font-weight:800">🏎️ RACE MODE</span>
+            <div class="timer danger" style="width:40px;height:40px;font-size:14px">18</div>
+          </div>
+          <div style="padding:12px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center">
+            <div style="width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#1a003d,#003d1a);border:2px dashed var(--np);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🎵</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--np)">🔊 Playing…</div>
+              <div style="font-size:11px;color:var(--muted)">First to guess both fields wins the card</div>
+            </div>
+          </div>
+          <div style="padding:12px;display:flex;flex-direction:column;gap:8px">
+            <div class="f-input typed" style="border-radius:8px 8px 0 0;border-bottom:none;font-size:13px">Blinding Li</div>
+            <div class="autocomplete">
+              <div class="ac-item selected"><div class="ac-art" style="background:linear-gradient(135deg,#ff2d9b,#b44fff)">🎵</div><div><div class="ac-name" style="font-size:12px">Blinding Lights</div></div></div>
+            </div>
+            <div class="f-input typed" style="border-radius:8px 8px 0 0;border-bottom:none;font-size:13px">The Wee…</div>
+            <div class="autocomplete">
+              <div class="ac-item selected"><div class="ac-art" style="background:linear-gradient(135deg,#b44fff,#ff2d9b)">🎤</div><div><div class="ac-name" style="font-size:12px">The Weeknd</div></div></div>
+            </div>
+            <button class="btn btn-p" style="width:100%;text-align:center;font-size:13px;padding:10px">Submit →</button>
+          </div>
+          <div style="padding:10px 12px;flex:1">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Live Race</div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden">
+              <div class="race-row winning" style="padding:8px 10px"><div class="race-av" style="background:#001f12;width:24px;height:24px;font-size:12px">🎧</div><div class="race-name" style="font-size:12px;color:var(--ng)">Itay</div><span class="gc gc-type" style="font-size:9px">typing…</span></div>
+              <div class="race-row" style="padding:8px 10px"><div class="race-av" style="background:#1a003d;width:24px;height:24px;font-size:12px">🎤</div><div class="race-name" style="font-size:12px">Maya</div><span class="gc gc-ok" style="font-size:9px">Song ✓</span></div>
+              <div class="race-row" style="padding:8px 10px"><div class="race-av" style="background:#1f001a;width:24px;height:24px;font-size:12px">🎸</div><div class="race-name" style="font-size:12px">Dan</div><span class="gc gc-no" style="font-size:9px">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 4: Steal overlay -->
+    <div class="phone-wrap">
+      <div class="phone-label">Steal Token (Mobile)</div>
+      <div class="phone">
+        <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+        <div class="phone-body" style="min-height:580px;display:flex;flex-direction:column;background:rgba(0,0,0,.92)">
+          <!-- header -->
+          <div style="padding:14px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(255,215,0,.2)">
+            <div>
+              <div style="font-size:14px;font-weight:800">🪙 Steal from Maya</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Tap a gap · token discarded either way</div>
+            </div>
+            <button style="width:26px;height:26px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:13px;flex-shrink:0">✕</button>
+          </div>
+          <!-- instruction -->
+          <div style="padding:10px 14px;background:rgba(255,215,0,.04);border-bottom:1px solid rgba(255,215,0,.1);font-size:11px;color:var(--gold)">
+            Maya's timeline has 3 cards. Pick any available gap (gold) — blocked slots are greyed out.
+          </div>
+          <!-- maya's timeline horizontal scroll -->
+          <div style="overflow-x:auto;padding:16px 12px">
+            <div style="display:flex;align-items:center;gap:6px;min-width:max-content">
+              <!-- left edge drop -->
+              <div style="width:36px;height:72px;border:2px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold);cursor:pointer;flex-shrink:0;background:rgba(255,215,0,.06)">+</div>
+              <!-- card 1 -->
+              <div class="track-card" style="min-width:70px;background:var(--card)">
+                <div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#3d1a00,#1f0d00);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px">🥁</div></div>
+                <div class="tc-year">1982</div><div class="tc-name">Africa</div>
+              </div>
+              <!-- blocked: another token here -->
+              <div style="width:36px;height:72px;border:2px solid #444;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;cursor:not-allowed;flex-shrink:0;position:relative">
+                🪙<div style="position:absolute;bottom:3px;font-size:8px;color:#555">taken</div>
+              </div>
+              <!-- card 2 -->
+              <div class="track-card" style="min-width:70px;background:var(--card)">
+                <div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#ff2d9b44,#b44fff44);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px">🎤</div></div>
+                <div class="tc-year">1999</div><div class="tc-name">Baby One More</div>
+              </div>
+              <!-- blocked: Maya's own guess -->
+              <div style="width:36px;height:72px;border:2px solid var(--danger);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--danger);cursor:not-allowed;opacity:.4;flex-shrink:0;position:relative">
+                🚫<div style="position:absolute;bottom:3px;font-size:8px;color:var(--danger)">Maya's</div>
+              </div>
+              <!-- card 3 -->
+              <div class="track-card" style="min-width:70px;background:var(--card)">
+                <div class="tc-art"><div style="width:52px;height:52px;background:linear-gradient(135deg,#00d4ff33,#b44fff33);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px">💿</div></div>
+                <div class="tc-year">2015</div><div class="tc-name">Uptown Funk</div>
+              </div>
+              <!-- right edge drop -->
+              <div style="width:36px;height:72px;border:2px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold);cursor:pointer;flex-shrink:0;background:rgba(255,215,0,.06)">+</div>
+            </div>
+          </div>
+          <!-- scroll hint -->
+          <div style="text-align:center;font-size:10px;color:#444;margin-top:-8px;padding-bottom:4px">← scroll →</div>
+          <!-- legend -->
+          <div style="padding:10px 14px;display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)"><div style="width:10px;height:10px;border:2px solid var(--gold);border-radius:2px"></div> Available</div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)"><div style="width:10px;height:10px;background:var(--danger);border-radius:2px;opacity:.5"></div> Maya's guess</div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)"><div style="width:10px;height:10px;background:#444;border-radius:2px"></div> Token taken</div>
+          </div>
+          <!-- info box -->
+          <div style="margin:10px 14px;padding:10px 12px;background:rgba(255,215,0,.05);border:1px solid rgba(255,215,0,.15);border-radius:8px;font-size:11px;color:var(--muted);line-height:1.5">
+            If the hidden card's release year falls in your chosen gap → you steal it. Otherwise it's discarded. Your token is spent either way.
+          </div>
+          <!-- cancel -->
+          <div style="padding:12px 14px;margin-top:auto;border-top:1px solid var(--border)">
+            <button class="btn btn-outline" style="width:100%;text-align:center;font-size:13px;padding:10px">Cancel — keep token</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── ARCHITECTURE ── -->
+<section id="arch">
+  <div class="section-label">System Design</div>
+  <h2>Architecture</h2>
+  <div style="display:flex;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px">
+    <div style="flex:1;padding:20px;border-right:1px solid var(--border)"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Browser</div><div style="font-size:15px;font-weight:700;margin-bottom:8px">React Client</div><div style="font-size:12px;color:var(--muted)">Game UI · Timeline · Autocomplete · Spotify PKCE auth · Web Playback SDK · Socket.io client</div></div>
+    <div style="display:flex;align-items:center;padding:0 12px;color:var(--ng);font-size:20px">⟺</div>
+    <div style="flex:1;padding:20px;border-right:1px solid var(--border)"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Node.js</div><div style="font-size:15px;font-weight:700;margin-bottom:8px">Express Server</div><div style="font-size:12px;color:var(--muted)">Room state · Turn/timer logic · Guess validation · Token mechanics · Race mode sync</div></div>
+    <div style="display:flex;align-items:center;padding:0 12px;color:var(--ng);font-size:20px">⟺</div>
+    <div style="flex:1;padding:20px"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">External</div><div style="font-size:15px;font-weight:700;margin-bottom:8px">Spotify APIs</div><div style="font-size:12px;color:var(--muted)">OAuth PKCE · Playlist + track data · Album art URLs · Web Playback SDK</div></div>
+  </div>
+  <div class="ev-grid">
+    <div>
+      <h3 style="color:var(--nb);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">↑ Client → Server</h3>
+      <div class="ev-item"><span class="ev-name">create-room</span><span class="ev-desc">Host creates room</span></div>
+      <div class="ev-item"><span class="ev-name">join-room</span><span class="ev-desc">Player joins with code + name</span></div>
+      <div class="ev-item"><span class="ev-name">load-playlist</span><span class="ev-desc">Host submits URL; server fetches track list via Spotify Web API and stores it</span></div>
+      <div class="ev-item"><span class="ev-name">update-settings</span><span class="ev-desc">X, Y, token award mode, game mode</span></div>
+      <div class="ev-item"><span class="ev-name">start-game</span><span class="ev-desc">Host starts; starting cards dealt</span></div>
+      <div class="ev-item"><span class="ev-name">request-play</span><span class="ev-desc">Active player starts X-sec timer</span></div>
+      <div class="ev-item"><span class="ev-name">submit-guess</span><span class="ev-desc">{ songName, artistName } — validated server-side</span></div>
+      <div class="ev-item"><span class="ev-name">place-card</span><span class="ev-desc">{ position } — year-order checked server-side</span></div>
+      <div class="ev-item"><span class="ev-name">use-token</span><span class="ev-desc">{ targetPlayerId, position } — steal attempt</span></div>
+      <div class="ev-item"><span class="ev-name">race-submit</span><span class="ev-desc">Race mode: { songName, artistName } from any player</span></div>
+    </div>
+    <div>
+      <h3 style="color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">↓ Server → Client</h3>
+      <div class="ev-item"><span class="ev-name">room-updated</span><span class="ev-desc">Full room snapshot (all clients)</span></div>
+      <div class="ev-item"><span class="ev-name">game-started</span><span class="ev-desc">Starting cards dealt, play begins</span></div>
+      <div class="ev-item"><span class="ev-name">turn-started</span><span class="ev-desc">{ playerId } — whose turn it is</span></div>
+      <div class="ev-item"><span class="ev-name">playback-command</span><span class="ev-desc">{ action, trackUri } → Playback SDK</span></div>
+      <div class="ev-item"><span class="ev-name">timer-tick</span><span class="ev-desc">{ secondsLeft } every second</span></div>
+      <div class="ev-item"><span class="ev-name">guess-result</span><span class="ev-desc">{ correct, field, tokenGranted }</span></div>
+      <div class="ev-item"><span class="ev-name">album-art-reveal</span><span class="ev-desc">{ trackId, albumArtUrl } — sent after correct guess</span></div>
+      <div class="ev-item"><span class="ev-name">placement-result</span><span class="ev-desc">{ correct } — card kept or discarded</span></div>
+      <div class="ev-item"><span class="ev-name">race-winner</span><span class="ev-desc">{ playerId } — who stole the card in race mode</span></div>
+      <div class="ev-item"><span class="ev-name">game-over</span><span class="ev-desc">{ winnerId, finalState }</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── PHASES ── -->
+<section id="phases">
+  <div class="section-label">Implementation</div>
+  <h2>Build Phases</h2>
+  <div>
+    <div class="phase"><div class="phase-num">0</div><div class="phase-body"><div class="phase-title">Visual Plan Page <span class="badge badge-g">Done</span></div><div class="phase-meta">This file — plan.html</div></div></div>
+    <div class="phase"><div class="phase-num">1</div><div class="phase-body"><div class="phase-title">Project Scaffold <span class="badge badge-b">½ day</span></div><div class="phase-meta">npm workspaces · Vite + React + Tailwind · Express + Socket.io · shared/types</div><ul class="phase-items"><li>Workspace root; client/ server/ shared/ packages</li><li>Mobile-first Tailwind breakpoints configured (sm:, md:, lg:)</li><li>ts-node-dev for server, Vite HMR for client</li></ul></div></div>
+    <div class="phase"><div class="phase-num">2</div><div class="phase-body"><div class="phase-title">Lobby Flow <span class="badge badge-b">1 day</span></div><div class="phase-meta">Home → Create/Join → Lobby with all settings</div><ul class="phase-items"><li>server/src/rooms.ts — room creation, join, state snapshot</li><li>Token award mode (per-field vs both-correct) stored in GameSettings</li><li>Game mode (steal / own / race) stored in GameSettings</li><li>Mobile layout: single-column, settings in bottom sheet</li></ul></div></div>
+    <div class="phase"><div class="phase-num">3</div><div class="phase-body"><div class="phase-title">Spotify Integration <span class="badge badge-b">1 day</span></div><div class="phase-meta">PKCE auth · Playlist fetch · Live search autocomplete · Playback SDK</div><ul class="phase-items"><li>client/src/lib/spotify.ts — auth, fetchPlaylistTracks, searchTracks, searchArtists, playTrack, stopPlayback</li><li>Server stores track list including name, artist, albumArtUrl, year, uri</li><li>client/src/lib/spotify.ts — <code>searchTracks(q)</code> hits <code>GET /v1/search?type=track</code>; <code>searchArtists(q)</code> hits <code>GET /v1/search?type=artist</code> — both use the player's PKCE token, debounced 300ms</li><li>Only bare names returned to UI — year, popularity, and all other fields stripped</li><li>albumArtUrl cached per trackId; emitted via album-art-reveal after correct guess</li></ul></div></div>
+    <div class="phase"><div class="phase-num">4</div><div class="phase-body"><div class="phase-title">Core Game Loop <span class="badge badge-p">2 days</span></div><div class="phase-meta">Turn flow · Timeline placement · Year-order validation · Timer</div><ul class="phase-items"><li>server/src/game.ts — startGame, startTurn, submitGuess, placeCard, endTurn</li><li>client/src/components/Timeline.tsx — centered tl-row, drop zones, year-order UI</li><li>client/src/components/GuessPanel.tsx — autocomplete dropdown, timer ring, per-field feedback</li><li>client/src/components/AlbumArt.tsx — placeholder → reveal transition</li><li>Mobile: stacked layout, timeline at bottom, full-width guess inputs</li></ul></div></div>
+    <div class="phase"><div class="phase-num">5</div><div class="phase-body"><div class="phase-title">Token System + All Modes <span class="badge badge-p">1½ days</span></div><div class="phase-meta">Steal mode · Own mode · Race mode · Token award modes</div><ul class="phase-items"><li>Token award: server checks per-field vs both-correct setting before granting token</li><li>Steal mode: StealModal with drop zones, blocked slots, token dispatch</li><li>Own mode: extra placement attempt logic</li><li>Race mode: race-submit handler, first-correct wins card + places on their timeline, server broadcasts race-winner</li></ul></div></div>
+    <div class="phase"><div class="phase-num">6</div><div class="phase-body"><div class="phase-title">Win + Polish <span class="badge badge-b">1 day</span></div><div class="phase-meta">Win condition · Disconnect handling · Responsive QA</div><ul class="phase-items"><li>Win detection after every placeCard / race-winner event</li><li>Deck exhausted → most cards wins</li><li>Disconnect: remove player, reassign host if needed</li><li>Responsive QA across mobile / tablet / desktop</li><li>Spotify token refresh (60-min expiry)</li></ul></div></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-label">Quality</div>
+  <h2>Verification Checklist</h2>
+  <ul class="checklist">
+    <li>Two browser tabs join the same room and see each other live</li>
+    <li>Autocomplete dropdown shows matching songs/artists from the loaded playlist</li>
+    <li>Album art loads from Spotify URL after a correct guess / card reveal</li>
+    <li>Timeline is horizontally centered; scroll works on mobile with touch</li>
+    <li>Per-field token award grants up to 2 tokens; Both-correct only grants 1 on full match</li>
+    <li>Steal mode: token slot validation blocks original-player position and already-placed tokens</li>
+    <li>Race mode: first player to submit both fields correctly wins the card; others see race-winner banner</li>
+    <li>Server-side timer fires endTurn even if the active player disconnects</li>
+    <li>Win condition triggers and game-over screen shows across all clients</li>
+    <li>Layout is usable on a 375px wide phone screen</li>
+  </ul>
+</section>
+
+<div style="height:80px"></div>
+</div>
+
+<div style="text-align:center;padding:24px;border-top:1px solid var(--border);color:#333;font-size:12px">BeatSpot — Design Plan v2 · 2026</div>
+</body>
+</html>

@@ -1,34 +1,33 @@
-# Gradle files
-.gradle/
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
 build/
+client/dist/
+server/dist/
 
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log/OS Files
+# Logs
 *.log
+npm-debug.log*
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
+# Environment
+.env
+.env.local
+.env.*.local
 
-# IntelliJ
-*.iml
+# Editor
 .idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+*.iml
+.vscode/
 
-# Keystore files
-*.jks
-*.keystore
+# OS
+.DS_Store
+Thumbs.db
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+# Vite
+client/.vite/
 
-# Android Profiling
-*.hprof
+# TypeScript
+*.tsbuildinfo

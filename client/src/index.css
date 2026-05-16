@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #08080f;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── EQ bar animations ──────────────────────────────────────── */
+@keyframes eq1 { from { height: 4px } to { height: 32px } }
+@keyframes eq2 { from { height: 14px } to { height: 20px } }
+@keyframes eq3 { from { height: 6px }  to { height: 36px } }
+@keyframes eq4 { from { height: 20px } to { height: 10px } }
+@keyframes eq5 { from { height: 8px }  to { height: 26px } }
+
+.eq-bar { height: 4px; transition: height 0.1s; }
+.eq-playing .eq-bar-1 { animation: eq1 0.37s ease-in-out infinite alternate; }
+.eq-playing .eq-bar-2 { animation: eq2 0.53s ease-in-out infinite alternate; }
+.eq-playing .eq-bar-3 { animation: eq3 0.44s ease-in-out infinite alternate; }
+.eq-playing .eq-bar-4 { animation: eq4 0.61s ease-in-out infinite alternate; }
+.eq-playing .eq-bar-5 { animation: eq5 0.39s ease-in-out infinite alternate; }
+
+/* ── Turn transition slide-up ───────────────────────────────── */
+.turn-overlay-enter {
+  transform: translateY(100%);
+}
+.turn-overlay-enter-active {
+  transform: translateY(0);
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── Neon drop-pulse ────────────────────────────────────────── */
+@keyframes dropPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(180,79,255,.2); }
+  50%       { box-shadow: 0 0 22px rgba(180,79,255,.55); }
+}
+.drop-pulse { animation: dropPulse 1.5s ease-in-out infinite; }
+
+@keyframes flash {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+.flash { animation: flash 0.7s infinite; }
